@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Arun Suman — Flutter Developer — Resume</title>
+<style>
+  /* Fonts are loaded from the app's own asset folder so the PDF embeds them
+     and the text stays selectable — which is what applicant tracking systems
+     actually read. */
+  @font-face { font-family: 'Inter'; src: url('../assets/fonts/Inter-400.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'Inter'; src: url('../assets/fonts/Inter-500.ttf') format('truetype'); font-weight: 500; }
+  @font-face { font-family: 'Inter'; src: url('../assets/fonts/Inter-600.ttf') format('truetype'); font-weight: 600; }
+  @font-face { font-family: 'Inter'; src: url('../assets/fonts/Inter-700.ttf') format('truetype'); font-weight: 700; }
+
+  @page { size: A4; margin: 9.5mm 11mm; }
+
+  :root {
+    --ink:      #10202f;
+    --muted:    #4a5b6e;
+    --accent:   #0b63c5;
+    --rule:     #d3dce6;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 8.9pt;
+    line-height: 1.30;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---------- header ---------- */
+  header { border-bottom: 2pt solid var(--accent); padding-bottom: 5pt; margin-bottom: 7pt; }
+
+  h1 {
+    margin: 0;
+    font-size: 19.5pt;
+    font-weight: 700;
+    letter-spacing: -0.4pt;
+    color: var(--ink);
+  }
+
+  .role {
+    margin: 1pt 0 5pt;
+    font-size: 10.6pt;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.2pt;
+  }
+
+  .contact { font-size: 8.7pt; color: var(--muted); }
+  .contact a { color: var(--muted); text-decoration: none; }
+  .contact span.sep { color: var(--rule); padding: 0 3pt; }
+
+  /* ---------- sections ---------- */
+  h2 {
+    margin: 8pt 0 4pt;
+    font-size: 8.8pt;
+    font-weight: 700;
+    letter-spacing: 1.1pt;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 0.7pt solid var(--rule);
+    padding-bottom: 2.5pt;
+  }
+
+  h2:first-of-type { margin-top: 0; }
+
+  p { margin: 0 0 4pt; }
+
+  .summary { color: var(--ink); text-align: justify; }
+
+  /* ---------- skills ---------- */
+  .skill-row { display: flex; gap: 6pt; margin-bottom: 2pt; page-break-inside: avoid; }
+  .skill-key {
+    flex: 0 0 84pt;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .skill-val { flex: 1; color: var(--muted); }
+
+  /* ---------- experience ---------- */
+  .job-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8pt;
+    margin-bottom: 1pt;
+  }
+  .job-title { font-size: 10.2pt; font-weight: 700; }
+  .job-title em { font-style: normal; font-weight: 600; color: var(--accent); }
+  .job-meta { font-size: 8.6pt; color: var(--muted); white-space: nowrap; }
+
+  ul { margin: 3pt 0 0; padding-left: 12pt; }
+  li { margin-bottom: 1.8pt; padding-left: 1pt; }
+  li::marker { color: var(--accent); }
+
+  b { font-weight: 600; }
+
+  /* ---------- published apps ---------- */
+  .app { margin-bottom: 2.6pt; page-break-inside: avoid; }
+  .app-name { font-weight: 700; }
+  .app-name a { color: var(--ink); text-decoration: none; border-bottom: 0.6pt solid var(--accent); }
+  .app-metric a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .job-title a { color: var(--accent); text-decoration: none; }
+  .app-tag { color: var(--accent); font-weight: 600; }
+  .app-metric {
+    font-size: 8.2pt;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .app-desc { color: var(--muted); }
+
+  /* ---------- education ---------- */
+  .edu { display: flex; justify-content: space-between; gap: 8pt; }
+  .edu-meta { font-size: 8.6pt; color: var(--muted); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ARUN SUMAN</h1>
+  <div class="role">Flutter Developer &nbsp;|&nbsp; Mobile Application Developer</div>
+  <div class="contact">
+    Kota, Rajasthan, India<span class="sep">|</span><a href="tel:+918209184844">+91 8209184844</a><span class="sep">|</span><a href="mailto:arunsaini.apps@gmail.com">arunsaini.apps@gmail.com</a><span class="sep">|</span><a href="https://www.linkedin.com/in/arun-suman-91272b317/">linkedin.com/in/arun-suman-91272b317</a>
+  </div>
+</header>
+
+<h2>Professional Summary</h2>
+<p class="summary">
+  Flutter Developer with <b>2+ years</b> building cross-platform mobile applications, including <b>1.5 years</b>
+  professionally at Sainiweb Solutions. <b>8 apps published on Google Play</b> with <b>100,000+ combined
+  downloads</b>, plus a live Shopify App Store listing and a published WordPress plugin. Strong across the whole
+  feature — Firebase backends, REST &amp; GraphQL APIs, and complete payment flows with subscription billing,
+  automated refunds and webhooks. Cut load times <b>40%</b> while holding a smooth <b>60fps</b> UI.
+</p>
+
+<h2>Technical Skills</h2>
+<div class="skill-row"><div class="skill-key">Mobile</div><div class="skill-val">Flutter, Dart, Material Design, responsive layouts, animations, 60fps performance tuning</div></div>
+<div class="skill-row"><div class="skill-key">State Management</div><div class="skill-val">GetX, Provider, Riverpod</div></div>
+<div class="skill-row"><div class="skill-key">Backend &amp; Data</div><div class="skill-val">Firebase (Auth, Firestore, Realtime DB, Cloud Storage, FCM, Crashlytics), REST APIs, GraphQL, Dio, caching &amp; error handling</div></div>
+<div class="skill-row"><div class="skill-key">Payments</div><div class="skill-val">Razorpay, Cashfree, Stripe, PayU, PayTM, CCAvenue — subscription billing, automated refunds, webhooks, UPI, Net Banking, Wallet, EMI</div></div>
+<div class="skill-row"><div class="skill-key">E-Commerce</div><div class="skill-val">Shopify REST &amp; GraphQL, BigCommerce API, WooCommerce REST API, WordPress REST API</div></div>
+<div class="skill-row"><div class="skill-key">Integrations</div><div class="skill-val">Google Maps &amp; Geofencing, WebRTC, VedicAstroAPI, AstroSage, Google/Apple/Facebook Sign-In, Deep Linking, In-App Purchases</div></div>
+<div class="skill-row"><div class="skill-key">Tools &amp; Release</div><div class="skill-val">Git, GitHub (branching, PR reviews, CI/CD), Android Studio, VS Code, Postman, Figma, Play Console, ASO</div></div>
+
+<h2>Professional Experience</h2>
+<div class="job-head">
+  <div class="job-title">Flutter Developer &nbsp;<em>— <a href="https://sainiwebsolutions.com/">Sainiweb Solutions Pvt. Ltd.</a></em></div>
+  <div class="job-meta">Feb 2025 – Present &nbsp;·&nbsp; Kota, Rajasthan</div>
+</div>
+<ul>
+  <li>Built and shipped <b>8 production Flutter apps</b> to Google Play — astrology consultation platforms and no-code e-commerce app builders — now serving <b>100,000+ users</b>.</li>
+  <li>Implemented <b>real-time chat, voice and video consultation</b> with Firebase and WebRTC, including per-minute billing, wallet balances and an astrologer earnings dashboard.</li>
+  <li>Delivered <b>complete payment flows</b> with Razorpay and Cashfree — subscription billing, automated refunds and webhook handling — not just checkout screens.</li>
+  <li>Developed <b>no-code app builder platforms</b> for Shopify, BigCommerce and WordPress merchants — Shopify REST &amp; GraphQL, BigCommerce, WooCommerce and WordPress REST APIs with live catalog and order syncing.</li>
+  <li>Architected apps on Firebase Auth and Firestore real-time syncing with admin panel integration, plus location-aware features using Google Maps and geofencing.</li>
+  <li>Optimised performance to a <b>40% reduction in load times</b> while holding a smooth 60fps UI.</li>
+  <li>Owned releases end to end: Play Store deployments, release tracks, staged rollouts, updates and ASO.</li>
+</ul>
+
+<h2>Published Applications</h2>
+<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.astroone.customer">AstroOne</a></span> — <span class="app-tag">Talk to Astrologer</span> <span class="app-metric">· 100,000+ downloads · <a href="https://play.google.com/store/apps/details?id=com.astroone.customer">Google Play</a></span> <span class="app-desc">— Real-time chat &amp; calling with astrologers (Firebase + WebRTC), per-minute Razorpay billing with subscriptions and refunds.</span></div>
+<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.astrosaath.app">Astro Saath</a></span> — <span class="app-tag">Astrology Consultation Platform</span> <span class="app-metric">· 10,000+ downloads · <a href="https://play.google.com/store/apps/details?id=com.astrosaath.app">Google Play</a></span> <span class="app-desc">— Live consultation, birth-chart analysis, match-making and pooja booking; VedicAstroAPI and Maps-based astrologer search.</span></div>
+<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.astrosaath.astrologer">Astro Saath for Astrologer</a></span> — <span class="app-tag">Consultant Companion App</span> <span class="app-metric">· <a href="https://play.google.com/store/apps/details?id=com.astrosaath.astrologer">Google Play</a></span> <span class="app-desc">— Availability toggles for chat/call/video with per-minute rates, live request queue and an earnings dashboard.</span></div>
+<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.astrolove.horoscope">AstroLove</a></span> — <span class="app-tag">Kundli &amp; Horoscope</span> <span class="app-metric">· 1,000+ downloads · <a href="https://play.google.com/store/apps/details?id=com.astrolove.horoscope">Google Play</a></span> <span class="app-desc">— 1,000+ verified astrologers, chat/voice/video consultation, language filtering and kundli matching reports.</span></div>
+<div class="app"><span class="app-name"><a href="https://apps.shopify.com/mobix-mobile-app-builder">Mobix</a></span> — <span class="app-tag">Shopify Mobile App Builder</span> <span class="app-metric">· 34+ merchants · <a href="https://apps.shopify.com/mobix-mobile-app-builder">Shopify App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.sainiweb.appbuilder">Google Play</a></span> <span class="app-desc">— No-code drag-and-drop builder with Shopify REST &amp; GraphQL integration and real-time catalog and order syncing.</span></div>
+<div class="app"><span class="app-name"><a href="https://mobixwp.com/">Mobix WP</a></span> — <span class="app-tag">WordPress App Builder</span> <span class="app-metric">· <a href="https://mobixwp.com/">mobixwp.com</a> · <a href="https://wordpress.org/plugins/mobix-app-builder/">WordPress plugin</a> · <a href="https://play.google.com/store/apps/details?id=com.sainiweb.mobix.wp">Google Play</a></span> <span class="app-desc">— WordPress-to-app converter shipped as a plugin, integrating WooCommerce/WordPress REST APIs and payment gateways.</span></div>
+<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.sainiweb.mobix.commerce">Mobix Commerce</a></span> — <span class="app-tag">BigCommerce App Builder</span> <span class="app-metric">· <a href="https://play.google.com/store/apps/details?id=com.sainiweb.mobix.commerce">Google Play</a></span> <span class="app-desc">— Branded mobile storefronts with BigCommerce catalog and order integration plus gateway checkout.</span></div>
+<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.sainiweb.chokidaar.hrm">Chokidaar HRM</a></span> — <span class="app-tag">Security Workforce Management</span> <span class="app-metric">· <a href="https://play.google.com/store/apps/details?id=com.sainiweb.chokidaar.hrm">Google Play</a></span> <span class="app-desc">— Attendance (daily, manual, present-register), mine-punch capture and staff record management.</span></div>
+
+<h2>Education</h2>
+<div class="edu">
+  <div><b>Bachelor of Computer Applications (BCA)</b> — University of Kota</div>
+  <div class="edu-meta">2023 – 2025</div>
+</div>
+
+</body>
+</html>

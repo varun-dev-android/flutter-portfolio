@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+
+  <!-- ==================== SEO ==================== -->
+  <title>Arun Suman — Flutter Developer | Mobile App Developer Portfolio</title>
+  <meta name="description"
+        content="Arun Suman — Flutter Developer from Kota, Rajasthan. 6 apps published on the Google Play Store with 100,000+ combined downloads. Firebase, REST &amp; GraphQL APIs, Razorpay &amp; Cashfree payments, Shopify and WooCommerce integrations.">
+  <meta name="keywords"
+        content="Arun Suman, Flutter Developer, Mobile App Developer, Dart, Flutter Web, Firebase, Firestore, GetX, Provider, Riverpod, Bloc, Razorpay, Cashfree, Shopify, WooCommerce, BigCommerce, Kota Rajasthan, hire Flutter developer">
+  <meta name="author" content="Arun Suman">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#070B14">
+  <!-- TODO after deploy: <link rel="canonical" href="https://YOUR-DOMAIN/"> -->
+
+  <!-- ============ Open Graph (LinkedIn, Facebook) ============ -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Arun Suman — Flutter Developer">
+  <meta property="og:title" content="Arun Suman — Flutter Developer">
+  <meta property="og:description"
+        content="Flutter Developer building scalable &amp; beautiful cross-platform mobile applications. 6 published apps, 100,000+ downloads.">
+  <!-- TODO after deploy: <meta property="og:url" content="https://YOUR-DOMAIN/"> -->
+  <meta property="og:image" content="icons/Icon-512.png">
+  <meta property="og:locale" content="en_IN">
+
+  <!-- ==================== Twitter / X ==================== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Arun Suman — Flutter Developer">
+  <meta name="twitter:description"
+        content="Flutter Developer building scalable &amp; beautiful cross-platform mobile applications. 6 published apps, 100,000+ downloads.">
+  <meta name="twitter:image" content="icons/Icon-512.png">
+
+  <!-- ============ Structured data for search engines ============ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Arun Suman",
+    "jobTitle": "Flutter Developer",
+    "email": "mailto:arunsaini.apps@gmail.com",
+    "telephone": "+91-8209184844",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Kota",
+      "addressRegion": "Rajasthan",
+      "addressCountry": "IN"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Kota"
+    },
+    "knowsAbout": [
+      "Flutter", "Dart", "Firebase", "REST API", "GraphQL",
+      "Razorpay", "Cashfree", "Shopify", "WooCommerce", "BigCommerce"
+    ],
+    "url": "https://www.linkedin.com/in/arun-suman-91272b317/",
+    "sameAs": [
+      "https://www.linkedin.com/in/arun-suman-91272b317/"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Sainiweb Solutions Pvt. Ltd.",
+      "url": "https://sainiwebsolutions.com/"
+    },
+    "description": "Flutter Developer building cross-platform mobile applications, with 6 apps published on the Google Play Store and 100,000+ combined downloads."
+  }
+  </script>
+
+  <!-- ==================== PWA ==================== -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arun Suman">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #070B14;
+      overflow: hidden;
+    }
+
+    /* Splash shown while the Flutter engine boots. It is removed by
+       flutter-first-frame so the handoff to the app is seamless. */
+    #boot-splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      background: radial-gradient(circle at 30% 20%, #0B1A32 0%, #070B14 62%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: opacity 0.45s ease;
+      z-index: 9999;
+    }
+
+    #boot-splash.hidden { opacity: 0; pointer-events: none; }
+
+    .boot-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #027DFD 0%, #13B9FD 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 12px 40px rgba(2, 125, 253, 0.4);
+    }
+
+    .boot-name { color: #EAF1FB; font-size: 16px; font-weight: 600; }
+    .boot-role { color: #93A4BC; font-size: 13px; margin-top: -14px; }
+
+    .boot-bar {
+      width: 160px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+
+    .boot-bar::after {
+      content: "";
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #027DFD, #13B9FD, #2DD4A7);
+      animation: boot-slide 1.15s ease-in-out infinite;
+    }
+
+    @keyframes boot-slide {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(350%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .boot-bar::after { animation: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="boot-splash">
+    <div class="boot-mark">AS</div>
+    <div class="boot-name">Arun Suman</div>
+    <div class="boot-role">Flutter Developer</div>
+    <div class="boot-bar"></div>
+  </div>
+
+  <!-- Fallback content for crawlers and no-JS visitors. Hidden from sighted
+       users once Flutter paints, but present in the served HTML. -->
+  <noscript>
+    <div style="color:#EAF1FB;font-family:sans-serif;padding:40px;max-width:640px;margin:0 auto">
+      <h1>Arun Suman — Flutter Developer</h1>
+      <p>Flutter Developer based in Kota, Rajasthan, India. 6 apps published on
+         the Google Play Store with 100,000+ combined downloads.</p>
+      <p>Email: <a style="color:#13B9FD" href="mailto:arunsaini.apps@gmail.com">arunsaini.apps@gmail.com</a>
+         &nbsp;|&nbsp; Phone: +91 8209184844</p>
+      <p><a style="color:#13B9FD" href="https://www.linkedin.com/in/arun-suman-91272b317/">LinkedIn profile</a></p>
+      <p>This portfolio is built with Flutter Web and needs JavaScript enabled.</p>
+    </div>
+  </noscript>
+
+  <script>
+    // Remove the splash on the first painted Flutter frame.
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('boot-splash');
+      if (!splash) return;
+      splash.classList.add('hidden');
+      document.body.style.overflow = '';
+      setTimeout(function () { splash.remove(); }, 500);
+    });
+  </script>
+
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
