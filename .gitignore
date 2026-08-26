@@ -49,3 +49,6 @@ app.*.map.json
 
 # macOS
 .DS_Store
+
+# Stray nested repo left over in the workspace — not part of this project
+/arun-portfolio/

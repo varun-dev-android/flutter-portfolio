@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Add this once the site has its final domain:
-# Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://flutter-portfolio-virid-zeta.vercel.app/sitemap.xml

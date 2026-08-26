@@ -99,20 +99,14 @@ To pin the SDK instead of tracking `stable`, change `-b stable` in
 `build/` is git-ignored — Vercel builds from source rather than serving a
 committed bundle, so the deployed site can never drift from the code.
 
-### After the first deploy
+### Live site
 
-Once the site has its real URL, set it in three places (all currently marked
-`YOUR-DOMAIN`):
+**https://flutter-portfolio-virid-zeta.vercel.app/**
 
-| File | What to add |
-| --- | --- |
-| `web/index.html` | uncomment the `canonical` and `og:url` tags |
-| `web/robots.txt` | uncomment the `Sitemap:` line |
-| `web/sitemap.xml` | recreate it with the real `<loc>` |
-
-These ship empty on purpose: a canonical tag pointing at a domain you do not
-own can keep the deployed site out of search results, which is worse than
-having no canonical at all.
+The canonical URL, `og:url`, `robots.txt` sitemap line, `sitemap.xml` and the
+JSON-LD `url` all point at it. If the site later moves to a custom domain,
+update those five places together — a canonical pointing at the old host would
+keep the new one out of search results.
 
 ## Notes on behaviour
 
