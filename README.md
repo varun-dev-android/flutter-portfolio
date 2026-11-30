@@ -44,8 +44,6 @@ lib/
 │   ├── background/aurora_background.dart
 │   ├── glass_card.dart  buttons.dart  tag_chip.dart
 │   ├── bento_grid.dart             # packing layout behind the skills grid
-│   ├── project_gallery.dart        # paged screenshot viewer
-│   ├── device_mockup.dart          # generated mockup for projects with no shots
 │   ├── live_phone/                 # interactive Flutter app in a phone (hero)
 │   └── section_shell.dart          # section wrapper, header, responsive grid
 ├── navigation/                     # top nav bar + mobile drawer
@@ -120,9 +118,11 @@ keep the new one out of search results.
   ends up with a message they can see and send.
 - **Résumé download** reads the bundled PDF through `rootBundle` and hands it
   to the browser as a blob download, so the asset is never duplicated.
-- **Project galleries** page manually — arrows, dots and a counter. Only the
-  visible screenshot of each project is decoded, so the section's ~29 images
-  do not all load up front.
+- **Project showcases** glide each app's screenshots sideways in a strip
+  that speeds up with page scroll, pauses under the pointer and opens a
+  full-screen viewer on tap. Strip layout comes from
+  `lib/data/screenshot_aspects.dart`, so regenerate that map when adding
+  screenshots.
 - **Animations** are one-shot and scroll-triggered. The only continuous
   animation is the ambient background, painted by a single `CustomPaint` on
   a 30-second loop inside a `RepaintBoundary`.
