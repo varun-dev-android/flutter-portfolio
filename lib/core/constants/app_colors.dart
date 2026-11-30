@@ -2,55 +2,55 @@ import 'package:flutter/material.dart';
 
 /// Central colour palette for the portfolio.
 ///
-/// A violet-to-rose brand with a mint accent over soft lavender neutrals, so
+/// A coral-rose brand with peach and mint accents over soft cream neutrals, so
 /// the light and dark themes feel like two halves of one system rather than
 /// two designs.
 class AppColors {
   const AppColors._();
 
   // ---------------------------------------------------------------------
-  // Brand — a polished violet-to-rose palette with a mint accent.
+  // Brand — warm coral-rose with a peach accent and a mint success colour.
   // ---------------------------------------------------------------------
 
-  /// Primary brand violet.
-  static const Color brand = Color(0xFF7C3AED);
+  /// Primary brand coral-rose.
+  static const Color brand = Color(0xFFE11D48);
 
-  /// Lighter lavender used for gradients and dark-mode accents.
-  static const Color brandLight = Color(0xFFA78BFA);
+  /// Lighter rose used for gradients and dark-mode accents.
+  static const Color brandLight = Color(0xFFFB7185);
 
-  /// Deep plum used as the darkest brand stop.
-  static const Color brandDeep = Color(0xFF5B21B6);
+  /// Deep rose used as the darkest brand stop.
+  static const Color brandDeep = Color(0xFFBE123C);
 
-  /// Rose accent paired with the violet in gradients and highlights.
-  static const Color brandAccent = Color(0xFFEC4899);
+  /// Peach accent paired with the coral in gradients and highlights.
+  static const Color brandAccent = Color(0xFFFB923C);
 
   /// Fresh mint for "open to work" and success states.
   static const Color accentMint = Color(0xFF2DD4A7);
 
-  /// Warm peach used sparingly as a third accent.
-  static const Color accentPeach = Color(0xFFFB923C);
+  /// Soft apricot used sparingly as a third accent.
+  static const Color accentPeach = Color(0xFFFDBA74);
 
   // ---------------------------------------------------------------------
-  // Light theme neutrals (soft lavender-white)
+  // Light theme neutrals (soft cream)
   // ---------------------------------------------------------------------
 
-  static const Color lightBackground = Color(0xFFFAF8FF);
+  static const Color lightBackground = Color(0xFFFFF9F7);
   static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color lightSurfaceAlt = Color(0xFFF3EEFF);
-  static const Color lightBorder = Color(0xFFE7DFF6);
-  static const Color lightTextPrimary = Color(0xFF1C1530);
-  static const Color lightTextSecondary = Color(0xFF5E5873);
+  static const Color lightSurfaceAlt = Color(0xFFFFF1EE);
+  static const Color lightBorder = Color(0xFFF4E1DE);
+  static const Color lightTextPrimary = Color(0xFF24161A);
+  static const Color lightTextSecondary = Color(0xFF6B5157);
 
   // ---------------------------------------------------------------------
-  // Dark theme neutrals (deep plum, not navy)
+  // Dark theme neutrals (deep wine, not navy)
   // ---------------------------------------------------------------------
 
-  static const Color darkBackground = Color(0xFF0E0A18);
-  static const Color darkSurface = Color(0xFF161026);
-  static const Color darkSurfaceAlt = Color(0xFF1E1733);
-  static const Color darkBorder = Color(0xFF2E2547);
-  static const Color darkTextPrimary = Color(0xFFF3EEFF);
-  static const Color darkTextSecondary = Color(0xFFA59CBF);
+  static const Color darkBackground = Color(0xFF160C0F);
+  static const Color darkSurface = Color(0xFF20131A);
+  static const Color darkSurfaceAlt = Color(0xFF2A1820);
+  static const Color darkBorder = Color(0xFF3D2630);
+  static const Color darkTextPrimary = Color(0xFFFFF1F2);
+  static const Color darkTextSecondary = Color(0xFFC4A7AE);
 
   // ---------------------------------------------------------------------
   // Gradients
@@ -67,7 +67,7 @@ class AppColors {
   static const LinearGradient headlineGradient = LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
-    colors: [Color(0xFFC4B5FD), Color(0xFFF0ABFC), Color(0xFFFDA4AF)],
+    colors: [Color(0xFFFDA4AF), Color(0xFFFDBA74), Color(0xFFFDE68A)],
   );
 
   /// Darker headline gradient for light backgrounds.
@@ -78,7 +78,7 @@ class AppColors {
   static const LinearGradient headlineGradientLight = LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
-    colors: [brandDeep, brand, Color(0xFFDB2777)],
+    colors: [brandDeep, brand, Color(0xFFEA580C)],
   );
 
   /// Picks the headline gradient that reads correctly on [brightness].

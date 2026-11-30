@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#EDE7FF"/>
-      <stop offset="1" stop-color="#EEE7FF"/>
+      <stop offset="0" stop-color="#FFE4E6"/>
+      <stop offset="1" stop-color="#FFE4E6"/>
     </linearGradient>
   </defs>
 
@@ -11,8 +11,8 @@
 
   <!-- sprint board -->
   <rect x="196" y="44" width="244" height="160" rx="14" fill="#FFFFFF"/>
-  <rect x="196" y="44" width="244" height="28" rx="14" fill="#7C3AED"/>
-  <rect x="196" y="58" width="244" height="14" fill="#7C3AED"/>
+  <rect x="196" y="44" width="244" height="28" rx="14" fill="#E11D48"/>
+  <rect x="196" y="58" width="244" height="14" fill="#E11D48"/>
   <circle cx="212" cy="58" r="4" fill="#FFFFFF" opacity="0.8"/>
   <circle cx="224" cy="58" r="4" fill="#FFFFFF" opacity="0.6"/>
   <rect x="240" y="54" width="60" height="8" rx="4" fill="#FFFFFF" opacity="0.85"/>
@@ -30,11 +30,11 @@
   <rect x="214" y="132" width="56" height="26" rx="6" fill="#FFB4A8"/>
   <rect x="220" y="139" width="40" height="4" rx="2" fill="#7A2E22" opacity="0.45"/>
   <!-- doing -->
-  <rect x="290" y="100" width="56" height="26" rx="6" fill="#C4B5FD"/>
+  <rect x="290" y="100" width="56" height="26" rx="6" fill="#FECDD3"/>
   <rect x="296" y="107" width="38" height="4" rx="2" fill="#0B3A6B" opacity="0.45"/>
   <rect x="296" y="115" width="20" height="4" rx="2" fill="#0B3A6B" opacity="0.35"/>
-  <rect x="290" y="132" width="56" height="26" rx="6" fill="#C4B5FD"/>
-  <rect x="296" y="139" width="34" height="4" rx="2" fill="#3B2A7A" opacity="0.45"/>
+  <rect x="290" y="132" width="56" height="26" rx="6" fill="#FECDD3"/>
+  <rect x="296" y="139" width="34" height="4" rx="2" fill="#7A2E22" opacity="0.45"/>
   <!-- done -->
   <rect x="366" y="100" width="56" height="26" rx="6" fill="#9FF0D0"/>
   <circle cx="378" cy="113" r="6" fill="#0E8F76"/>
@@ -53,7 +53,7 @@
   <rect x="150" y="226" width="17" height="84" rx="8" fill="#1E293B"/>
   <ellipse cx="133" cy="312" rx="13" ry="6" fill="#0F172A"/>
   <ellipse cx="160" cy="312" rx="13" ry="6" fill="#0F172A"/>
-  <path d="M116 236 C116 168 128 140 146 140 C164 140 176 168 176 236 Z" fill="#7C3AED"/>
+  <path d="M116 236 C116 168 128 140 146 140 C164 140 176 168 176 236 Z" fill="#E11D48"/>
   <path d="M138 142 L146 160 L154 142 Z" fill="#FFFFFF"/>
   <rect x="139" y="122" width="14" height="22" rx="6" fill="#C68B59"/>
   <circle cx="146" cy="102" r="24" fill="#C68B59"/>
@@ -62,18 +62,18 @@
   <rect x="149" y="97" width="12" height="9" rx="3" fill="#FFFFFF" fill-opacity="0.25" stroke="#475569" stroke-width="2"/>
   <path d="M143 101 L149 101" stroke="#475569" stroke-width="2"/>
   <path d="M139 116 Q146 122 153 116" stroke="#5B341C" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <path d="M168 160 C182 146 194 132 206 118" stroke="#7C3AED" stroke-width="15" fill="none" stroke-linecap="round"/>
+  <path d="M168 160 C182 146 194 132 206 118" stroke="#E11D48" stroke-width="15" fill="none" stroke-linecap="round"/>
   <circle cx="209" cy="115" r="7.5" fill="#C68B59"/>
   <path d="M213 111 L224 102" stroke="#FF7A6B" stroke-width="4" stroke-linecap="round"/>
-  <path d="M122 168 C114 188 116 204 124 214" stroke="#7C3AED" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <path d="M122 168 C114 188 116 204 124 214" stroke="#E11D48" stroke-width="14" fill="none" stroke-linecap="round"/>
 
   <!-- team, seated, facing the board -->
   <rect x="226" y="262" width="210" height="12" rx="6" fill="#FFFFFF"/>
-  <rect x="240" y="274" width="182" height="42" rx="10" fill="#E9DDFB"/>
+  <rect x="240" y="274" width="182" height="42" rx="10" fill="#FBE3DF"/>
   <path d="M250 262 C250 232 262 220 280 220 C298 220 310 232 310 262 Z" fill="#2DD4A7"/>
   <circle cx="280" cy="200" r="19" fill="#F2C6A0"/>
   <path d="M261 198 C260 178 274 172 284 173 C298 174 302 186 299 200 C292 190 280 186 268 192 Z" fill="#7C2D12"/>
-  <path d="M340 262 C340 232 352 220 370 220 C388 220 400 232 400 262 Z" fill="#8B5CF6"/>
+  <path d="M340 262 C340 232 352 220 370 220 C388 220 400 232 400 262 Z" fill="#F43F5E"/>
   <circle cx="370" cy="200" r="19" fill="#8D5524"/>
   <path d="M351 196 C350 176 364 170 374 171 C388 172 392 184 389 198 C380 186 370 184 358 190 Z" fill="#111827"/>
   <path d="M296 262 L326 262 L322 248 L300 248 Z" fill="#94A3B8"/>
@@ -81,12 +81,12 @@
 
   <!-- progress chart card -->
   <rect x="40" y="60" width="70" height="60" rx="12" fill="#FFFFFF"/>
-  <rect x="52" y="96" width="9" height="14" rx="2" fill="#C4B5FD"/>
-  <rect x="65" y="86" width="9" height="24" rx="2" fill="#EC4899"/>
-  <rect x="78" y="76" width="9" height="34" rx="2" fill="#7C3AED"/>
+  <rect x="52" y="96" width="9" height="14" rx="2" fill="#FECDD3"/>
+  <rect x="65" y="86" width="9" height="24" rx="2" fill="#FB923C"/>
+  <rect x="78" y="76" width="9" height="34" rx="2" fill="#E11D48"/>
   <path d="M50 84 L66 74 L78 78 L98 64" stroke="#2DD4A7" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M92 64 L98 64 L98 70" stroke="#2DD4A7" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 
   <path transform="translate(60 180)" d="M0 -9 C1 -2 2 -1 9 0 C2 1 1 2 0 9 C-1 2 -2 1 -9 0 C-2 -1 -1 -2 0 -9 Z" fill="#FFC53D"/>
-  <path transform="translate(450 236) scale(0.8)" d="M0 -9 C1 -2 2 -1 9 0 C2 1 1 2 0 9 C-1 2 -2 1 -9 0 C-2 -1 -1 -2 0 -9 Z" fill="#EC4899"/>
+  <path transform="translate(450 236) scale(0.8)" d="M0 -9 C1 -2 2 -1 9 0 C2 1 1 2 0 9 C-1 2 -2 1 -9 0 C-2 -1 -1 -2 0 -9 Z" fill="#FB923C"/>
 </svg>

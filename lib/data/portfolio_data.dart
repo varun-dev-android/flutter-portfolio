@@ -970,7 +970,7 @@ class PortfolioData {
       title: 'Client meetings',
       icon: Icons.groups_2_outlined,
       illustration: 'assets/illustrations/client-meeting.svg',
-      tint: Color(0xFFEC4899),
+      tint: Color(0xFFE11D48),
       description:
           'I run discovery calls and regular client meetings myself: the '
           'right questions up front, answers in plain language and written '
@@ -980,7 +980,7 @@ class PortfolioData {
       title: 'Plan & lead the team',
       icon: Icons.view_kanban_outlined,
       illustration: 'assets/illustrations/team-lead.svg',
-      tint: Color(0xFF8B5CF6),
+      tint: Color(0xFFF59E0B),
       description:
           'I break the scope into a sprint board, coordinate design, backend '
           'and QA, and keep everyone moving toward one clear deadline.',

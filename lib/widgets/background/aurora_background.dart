@@ -80,7 +80,7 @@ class _AuroraPainter extends CustomPainter {
       ),
       radius: size.shortestSide * 0.55,
       color: AppColors.brand,
-      opacity: isDark ? 0.20 : 0.22,
+      opacity: isDark ? 0.20 : 0.15,
     );
 
     _blob(
@@ -92,7 +92,7 @@ class _AuroraPainter extends CustomPainter {
       ),
       radius: size.shortestSide * 0.48,
       color: AppColors.brandAccent,
-      opacity: isDark ? 0.16 : 0.18,
+      opacity: isDark ? 0.16 : 0.17,
     );
 
     _blob(
@@ -104,7 +104,7 @@ class _AuroraPainter extends CustomPainter {
       ),
       radius: size.shortestSide * 0.52,
       color: AppColors.accentMint,
-      opacity: isDark ? 0.12 : 0.17,
+      opacity: isDark ? 0.12 : 0.12,
     );
 
     // Warm peach drifting through the middle of the page.
@@ -117,7 +117,7 @@ class _AuroraPainter extends CustomPainter {
       ),
       radius: size.shortestSide * 0.42,
       color: AppColors.accentPeach,
-      opacity: isDark ? 0.08 : 0.11,
+      opacity: isDark ? 0.08 : 0.16,
     );
   }
 
