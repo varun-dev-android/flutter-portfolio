@@ -91,12 +91,14 @@ Flutter project, which it does not know natively.
    sets the framework (none), the build command and the output directory.
 
 **What the build does.** Vercel's build image has no Flutter SDK, so the build
-command clones it (shallow, `stable` branch) and then runs
+command clones it (shallow, pinned release tag) and then runs
 `flutter build web --release`, publishing `build/web`. The first deploy takes a
 few minutes because of the SDK clone; later ones are faster.
 
-To pin the SDK instead of tracking `stable`, change `-b stable` in
-`vercel.json`'s `buildCommand` to a release tag, e.g. `-b 3.41.7`.
+The SDK is pinned to the release the site is developed and tested with
+(`-b 3.41.7` in `vercel.json`'s `buildCommand`). Tracking `stable` instead
+let a newer SDK ship an icon font missing some of the site's icons, so bump
+the tag deliberately, after testing locally on the same version.
 
 `build/` is git-ignored — Vercel builds from source rather than serving a
 committed bundle, so the deployed site can never drift from the code.

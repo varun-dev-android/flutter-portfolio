@@ -62,6 +62,13 @@ Widget _fixed(Widget child) => SingleChildScrollView(
       child: child,
     );
 
+/// AnimatedSwitcher layout that pins children to the top instead of
+/// centring them, so screens of different heights do not jump around.
+Widget _topLayout(Widget? current, List<Widget> previous) => Stack(
+      alignment: Alignment.topCenter,
+      children: <Widget>[...previous, ?current],
+    );
+
 /// The app running inside the phone.
 class PhoneApp extends StatelessWidget {
   const PhoneApp({
@@ -127,9 +134,15 @@ class PhoneApp extends StatelessWidget {
                 Expanded(
                   child: ClipRect(
                     child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 380),
-                      switchInCurve: Curves.easeOutCubic,
-                      switchOutCurve: Curves.easeInCubic,
+                      // Fade-through: the old screen fades out in the first
+                      // half, the new one fades in during the second, so two
+                      // screens never overlap mid-transition.
+                      duration: const Duration(milliseconds: 460),
+                      switchInCurve:
+                          const Interval(0.45, 1, curve: Curves.easeOutCubic),
+                      switchOutCurve:
+                          const Interval(0.55, 1, curve: Curves.easeInCubic),
+                      layoutBuilder: _topLayout,
                       transitionBuilder:
                           (Widget child, Animation<double> animation) {
                         return FadeTransition(
@@ -1392,7 +1405,10 @@ class _ResumeScreenState extends State<_ResumeScreen> {
         Expanded(
           child: ClipRect(
             child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 300),
+              duration: const Duration(milliseconds: 360),
+              switchInCurve: const Interval(0.45, 1, curve: Curves.easeOut),
+              switchOutCurve: const Interval(0.55, 1, curve: Curves.easeIn),
+              layoutBuilder: _topLayout,
               child: KeyedSubtree(
                 key: ValueKey<int>(_segment),
                 child: _fixed(
