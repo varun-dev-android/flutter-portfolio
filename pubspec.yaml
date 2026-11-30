@@ -26,6 +26,7 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/decor/
     - assets/illustrations/
     - assets/logos/
     - assets/resume/

@@ -20,6 +20,7 @@ import '../sections/skills_section.dart';
 import '../sections/why_hire_me_section.dart';
 import '../widgets/animated/hover_builder.dart';
 import '../widgets/background/aurora_background.dart';
+import '../widgets/background/roaming_decor.dart';
 
 /// The single page. Every section is stacked in one scroll view and reached
 /// through anchor navigation rather than routes, which is what a portfolio
@@ -73,6 +74,8 @@ class _HomeScreenState extends State<HomeScreen> {
         body: AuroraBackground(
           child: Stack(
             children: <Widget>[
+              // Small icons drifting behind the content.
+              const Positioned.fill(child: RoamingDecor()),
               // The page itself.
               Positioned.fill(
                 child: Scrollbar(
