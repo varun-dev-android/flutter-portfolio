@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE4E6"/>
+      <stop offset="1" stop-color="#FFF1E6"/>
+    </linearGradient>
+    <linearGradient id="gown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E11D48"/>
+      <stop offset="1" stop-color="#BE123C"/>
+    </linearGradient>
+  </defs>
+  <path d="M56 170 C48 84 142 32 248 38 C352 44 432 96 430 184 C428 272 354 326 246 326 C138 326 62 258 56 170 Z" fill="url(#bg)"/>
+  <ellipse cx="240" cy="326" rx="190" ry="11" fill="#24161A" opacity="0.07"/>
+
+  <!-- books -->
+  <rect x="70" y="262" width="110" height="20" rx="4" fill="#FB923C"/>
+  <rect x="78" y="242" width="96" height="20" rx="4" fill="#2DD4A7"/>
+  <rect x="66" y="222" width="104" height="20" rx="4" fill="#E11D48"/>
+  <rect x="74" y="282" width="112" height="22" rx="4" fill="#24161A"/>
+  <rect x="84" y="229" width="60" height="5" rx="2.5" fill="#FFFFFF" opacity="0.7"/>
+  <rect x="88" y="249" width="50" height="5" rx="2.5" fill="#FFFFFF" opacity="0.7"/>
+  <rect x="84" y="290" width="70" height="5" rx="2.5" fill="#FFFFFF" opacity="0.5"/>
+
+  <!-- laptop with Flutter -->
+  <rect x="300" y="214" width="112" height="72" rx="8" fill="#24161A"/>
+  <rect x="306" y="220" width="100" height="60" rx="4" fill="#FFF9F7"/>
+  <g transform="translate(342 232) scale(1.2)"><path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z" fill="#E11D48"/></g>
+  <path d="M290 296 L422 296 L412 286 L300 286 Z" fill="#94A3B8"/>
+
+  <!-- graduate -->
+  <path d="M188 314 C188 236 206 206 240 206 C274 206 292 236 292 314 Z" fill="url(#gown)"/>
+  <path d="M226 208 L240 236 L254 208 Z" fill="#FFFFFF"/>
+  <rect x="233" y="188" width="14" height="22" rx="6" fill="#C68B59"/>
+  <circle cx="240" cy="166" r="27" fill="#C68B59"/>
+  <path d="M214 162 C212 140 228 132 242 134 C258 135 266 146 265 160 C256 150 244 146 232 150 C224 153 218 157 214 162 Z" fill="#1F1A24"/>
+  <rect x="225" y="160" width="13" height="10" rx="3.5" fill="#FFFFFF" fill-opacity="0.25" stroke="#475569" stroke-width="2"/>
+  <rect x="243" y="160" width="13" height="10" rx="3.5" fill="#FFFFFF" fill-opacity="0.25" stroke="#475569" stroke-width="2"/>
+  <path d="M238 165 L243 165" stroke="#475569" stroke-width="2"/>
+  <path d="M232 181 Q240 188 248 181" stroke="#5B341C" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <!-- cap -->
+  <path d="M196 132 L240 114 L284 132 L240 150 Z" fill="#24161A"/>
+  <path d="M216 140 L216 152 C226 160 254 160 264 152 L264 140 L240 150 Z" fill="#3A2A2C"/>
+  <path d="M276 135 L282 168" stroke="#FDBA74" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="282" cy="171" r="5" fill="#FDBA74"/>
+  <!-- arm raising the diploma -->
+  <path d="M282 238 C298 222 306 206 310 188" stroke="#E11D48" stroke-width="15" fill="none" stroke-linecap="round"/>
+  <circle cx="311" cy="184" r="7.5" fill="#C68B59"/>
+  <g transform="rotate(-28 322 170)">
+    <rect x="296" y="162" width="58" height="16" rx="8" fill="#FFF9F7" stroke="#E7C9C2" stroke-width="2"/>
+    <rect x="320" y="160" width="8" height="20" fill="#E11D48"/>
+  </g>
+  <path d="M198 240 C190 260 192 278 200 290" stroke="#E11D48" stroke-width="14" fill="none" stroke-linecap="round"/>
+
+  <!-- confetti and sparkles -->
+  <rect x="120" y="60" width="10" height="5" rx="2" fill="#FB923C" transform="rotate(25 125 62)"/>
+  <rect x="352" y="70" width="10" height="5" rx="2" fill="#2DD4A7" transform="rotate(-30 357 72)"/>
+  <circle cx="160" cy="110" r="4" fill="#E11D48"/>
+  <circle cx="380" cy="130" r="4" fill="#FFC53D"/>
+  <path transform="translate(100 140)" d="M0 -9 C1 -2 2 -1 9 0 C2 1 1 2 0 9 C-1 2 -2 1 -9 0 C-2 -1 -1 -2 0 -9 Z" fill="#FFC53D"/>
+  <path transform="translate(400 190) scale(0.8)" d="M0 -9 C1 -2 2 -1 9 0 C2 1 1 2 0 9 C-1 2 -2 1 -9 0 C-2 -1 -1 -2 0 -9 Z" fill="#E11D48"/>
+  <path transform="translate(330 104) scale(0.7)" d="M0 -9 C1 -2 2 -1 9 0 C2 1 1 2 0 9 C-1 2 -2 1 -9 0 C-2 -1 -1 -2 0 -9 Z" fill="#FB923C"/>
+</svg>

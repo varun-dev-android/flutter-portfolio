@@ -943,6 +943,7 @@ class PortfolioData {
   static const List<ValueProp> valueProps = <ValueProp>[
     ValueProp(
       title: 'Shipped, not just built',
+      visual: ValueVisual.shipped,
       icon: Icons.verified_outlined,
       description:
           '10 apps published and maintained on the Google Play Store with a '
@@ -951,6 +952,7 @@ class PortfolioData {
     ),
     ValueProp(
       title: 'Clients enjoy working with me',
+      visual: ValueVisual.clients,
       icon: Icons.handshake_outlined,
       description:
           'I join client calls, run meetings and demo progress myself. '
@@ -959,6 +961,7 @@ class PortfolioData {
     ),
     ValueProp(
       title: 'AI-accelerated, human-reviewed',
+      visual: ValueVisual.ai,
       icon: Icons.auto_awesome_outlined,
       description:
           'Claude AI, ChatGPT, Copilot and Cursor are part of my daily '
@@ -967,6 +970,7 @@ class PortfolioData {
     ),
     ValueProp(
       title: 'Payments are not a black box',
+      visual: ValueVisual.payments,
       icon: Icons.lock_outline_rounded,
       description:
           'Hands-on with Razorpay, Cashfree, Stripe, PayU, PayTM and CCAvenue '
@@ -974,6 +978,7 @@ class PortfolioData {
     ),
     ValueProp(
       title: 'Performance-minded',
+      visual: ValueVisual.performance,
       icon: Icons.speed_rounded,
       description:
           'Cut load times by 40% on a live product suite while holding a '
@@ -981,6 +986,7 @@ class PortfolioData {
     ),
     ValueProp(
       title: 'Full feature ownership',
+      visual: ValueVisual.ownership,
       icon: Icons.layers_outlined,
       description:
           'Comfortable across the whole stack a feature touches: Firebase or '
@@ -1048,6 +1054,51 @@ class PortfolioData {
           'data structures, databases and software engineering — studied '
           'alongside professional Flutter development work.',
     ),
+  ];
+
+  /// Subjects covered by the degree, shown as tags.
+  static const List<String> degreeSubjects = <String>[
+    'Programming fundamentals',
+    'Data structures',
+    'Databases',
+    'Software engineering',
+  ];
+
+  /// Real milestones only, in order, for the Education timeline.
+  static const List<Milestone> learningJourney = <Milestone>[
+    Milestone(
+      when: '2023',
+      title: 'Started BCA',
+      detail: 'University of Kota',
+      icon: Icons.school_outlined,
+    ),
+    Milestone(
+      when: 'Feb 2025',
+      title: 'Flutter Developer',
+      detail: 'Joined Sainiweb Solutions',
+      icon: Icons.work_outline_rounded,
+    ),
+    Milestone(
+      when: '2025',
+      title: 'Graduated',
+      detail: 'BCA, alongside full-time work',
+      icon: Icons.workspace_premium_outlined,
+    ),
+    Milestone(
+      when: 'Today',
+      title: '10 apps live',
+      detail: 'Google Play, Shopify & WordPress',
+      icon: Icons.rocket_launch_outlined,
+    ),
+  ];
+
+  /// What was learned on the job, beyond the degree.
+  static const List<String> learnedOnTheJob = <String>[
+    'Node.js REST APIs',
+    'AI-assisted development',
+    'Payments & webhooks',
+    'Play Store releases',
+    'Client communication',
   ];
 
   // =======================================================================

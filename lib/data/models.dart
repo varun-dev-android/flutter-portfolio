@@ -171,12 +171,19 @@ class ValueProp {
     required this.title,
     required this.description,
     required this.icon,
+    required this.visual,
   });
 
   final String title;
   final String description;
   final IconData icon;
+
+  /// Which illustration the "Why hire me" bento draws for this reason.
+  final ValueVisual visual;
 }
+
+/// The visual shown at the top of a "Why hire me" card.
+enum ValueVisual { shipped, clients, ai, payments, performance, ownership }
 
 /// One stage of the client engagement process.
 class ProcessStep {
@@ -212,6 +219,21 @@ class EducationItem {
   final String institution;
   final String period;
   final String description;
+}
+
+/// One step on the learning timeline in the Education section.
+class Milestone {
+  const Milestone({
+    required this.when,
+    required this.title,
+    required this.detail,
+    required this.icon,
+  });
+
+  final String when;
+  final String title;
+  final String detail;
+  final IconData icon;
 }
 
 /// A headline number shown in the stats strip.
