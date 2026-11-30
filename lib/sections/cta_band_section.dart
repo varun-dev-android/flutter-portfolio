@@ -7,6 +7,7 @@ import '../core/utils/section_navigator.dart';
 import '../navigation/top_nav_bar.dart';
 import '../widgets/animated/hover_builder.dart';
 import '../widgets/animated/reveal_on_scroll.dart';
+import '../widgets/animated/scroll_linked.dart';
 
 /// A full-width coral band just before the contact form: one bold line, an
 /// italic serif accent, and the two actions a recruiter wants at that point.
@@ -33,84 +34,95 @@ class CtaBandSection extends StatelessWidget {
       color: Colors.white,
     );
 
-    return Container(
-      width: double.infinity,
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: <Color>[
-            AppColors.brand,
-            Color(0xFFF4573D),
-            AppColors.brandAccent,
-          ],
+    // The gradient's direction swings as the band crosses the screen, so the
+    // colour seems to flow while the reader scrolls past.
+    return ScrollLinked(
+      builder: (BuildContext context, double t, Widget? child) {
+        final double swing = t.clamp(-1.0, 1.0);
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment(-1 + swing * 0.8, -1),
+              end: Alignment(1 - swing * 0.8, 1),
+              colors: const <Color>[
+                AppColors.brand,
+                Color(0xFFF4573D),
+                AppColors.brandAccent,
+              ],
+            ),
+          ),
+          child: child,
+        );
+      },
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(
+          horizontal: gutter,
+          vertical: mobile ? 64 : 96,
         ),
-      ),
-      padding: EdgeInsets.symmetric(
-        horizontal: gutter,
-        vertical: mobile ? 64 : 96,
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 880),
-          child: RevealOnScroll(
-            scaleFrom: 0.95,
-            child: Column(
-              children: <Widget>[
-                Text.rich(
-                  TextSpan(
-                    style: title,
-                    children: <InlineSpan>[
-                      const TextSpan(text: "Let's build your "),
-                      TextSpan(
-                        text: 'next app',
-                        style: title.copyWith(
-                          fontFamily: 'InstrumentSerif',
-                          fontStyle: FontStyle.italic,
-                          fontWeight: FontWeight.w400,
-                          fontSize: titleSize * 1.16,
-                          letterSpacing: 0,
-                          color: const Color(0xFFFFF1E6),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 880),
+            child: RevealOnScroll(
+              scaleFrom: 0.95,
+              child: Column(
+                children: <Widget>[
+                  Text.rich(
+                    TextSpan(
+                      style: title,
+                      children: <InlineSpan>[
+                        const TextSpan(text: "Let's build your "),
+                        TextSpan(
+                          text: 'next app',
+                          style: title.copyWith(
+                            fontFamily: 'InstrumentSerif',
+                            fontStyle: FontStyle.italic,
+                            fontWeight: FontWeight.w400,
+                            fontSize: titleSize * 1.16,
+                            letterSpacing: 0,
+                            color: const Color(0xFFFFF1E6),
+                          ),
                         ),
+                        const TextSpan(text: ' together'),
+                      ],
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 18),
+                  Text(
+                    'Open to Flutter Developer roles and freelance projects. '
+                    'I reply fast and I am happy to jump on a call.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Inter',
+                      fontSize: mobile ? 15.5 : 17.5,
+                      height: 1.6,
+                      color: Colors.white.withValues(alpha: 0.9),
+                    ),
+                  ),
+                  const SizedBox(height: 32),
+                  Wrap(
+                    spacing: 14,
+                    runSpacing: 14,
+                    alignment: WrapAlignment.center,
+                    children: <Widget>[
+                      _BandButton(
+                        label: 'Hire me',
+                        icon: Icons.handshake_outlined,
+                        filled: true,
+                        onTap: () => SectionScope.read(
+                          context,
+                        ).scrollTo('contact', navBarHeight: kNavBarHeight),
                       ),
-                      const TextSpan(text: ' together'),
+                      _BandButton(
+                        label: 'Download CV',
+                        icon: Icons.file_download_outlined,
+                        onTap: ResumeService.download,
+                      ),
                     ],
                   ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 18),
-                Text(
-                  'Open to Flutter Developer roles and freelance projects. '
-                  'I reply fast and I am happy to jump on a call.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: mobile ? 15.5 : 17.5,
-                    height: 1.6,
-                    color: Colors.white.withValues(alpha: 0.9),
-                  ),
-                ),
-                const SizedBox(height: 32),
-                Wrap(
-                  spacing: 14,
-                  runSpacing: 14,
-                  alignment: WrapAlignment.center,
-                  children: <Widget>[
-                    _BandButton(
-                      label: 'Hire me',
-                      icon: Icons.handshake_outlined,
-                      filled: true,
-                      onTap: () => SectionScope.read(context)
-                          .scrollTo('contact', navBarHeight: kNavBarHeight),
-                    ),
-                    _BandButton(
-                      label: 'Download CV',
-                      icon: Icons.file_download_outlined,
-                      onTap: ResumeService.download,
-                    ),
-                  ],
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -157,8 +169,9 @@ class _BandButton extends StatelessWidget {
             boxShadow: filled
                 ? <BoxShadow>[
                     BoxShadow(
-                      color: const Color(0xFF24161A)
-                          .withValues(alpha: hovered ? 0.28 : 0.18),
+                      color: const Color(
+                        0xFF24161A,
+                      ).withValues(alpha: hovered ? 0.28 : 0.18),
                       blurRadius: hovered ? 26 : 18,
                       offset: const Offset(0, 10),
                     ),

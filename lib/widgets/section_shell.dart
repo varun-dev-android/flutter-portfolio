@@ -91,11 +91,16 @@ class SectionHeader extends StatelessWidget {
       desktop: 42,
     );
 
-    return RevealOnScroll(
-      child: Column(
-        crossAxisAlignment: alignment,
-        children: <Widget>[
-          Row(
+    // Each part enters on its own beat: the eyebrow slides in from the
+    // side, the title rises word by word, then the subtitle settles.
+    return Column(
+      crossAxisAlignment: alignment,
+      children: <Widget>[
+        RevealOnScroll(
+          offsetY: 0,
+          offsetX: centered ? 0 : -28,
+          scaleFrom: centered ? 0.9 : 1,
+          child: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Container(
@@ -119,16 +124,19 @@ class SectionHeader extends StatelessWidget {
               ),
             ],
           ),
+        ),
+        const SizedBox(height: 14),
+        _AccentTitle(
+          title: title,
+          accent: accent,
+          textAlign: centered ? TextAlign.center : TextAlign.start,
+          style: theme.textTheme.displaySmall!.copyWith(fontSize: titleSize),
+        ),
+        if (subtitle != null) ...<Widget>[
           const SizedBox(height: 14),
-          _AccentTitle(
-            title: title,
-            accent: accent,
-            textAlign: centered ? TextAlign.center : TextAlign.start,
-            style: theme.textTheme.displaySmall!.copyWith(fontSize: titleSize),
-          ),
-          if (subtitle != null) ...<Widget>[
-            const SizedBox(height: 14),
-            ConstrainedBox(
+          RevealOnScroll(
+            delay: const Duration(milliseconds: 260),
+            child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 640),
               child: Text(
                 subtitle!,
@@ -136,9 +144,9 @@ class SectionHeader extends StatelessWidget {
                 style: theme.textTheme.bodyLarge,
               ),
             ),
-          ],
+          ),
         ],
-      ),
+      ],
     );
   }
 }
@@ -160,7 +168,6 @@ class _AccentTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final int at = accent == null ? -1 : title.indexOf(accent!);
-    if (at < 0) return Text(title, textAlign: textAlign, style: style);
 
     final TextStyle serif = style.copyWith(
       fontFamily: 'InstrumentSerif',
@@ -171,16 +178,45 @@ class _AccentTitle extends StatelessWidget {
       color: Theme.of(context).colorScheme.primary,
     );
 
-    return Text.rich(
-      TextSpan(
-        style: style,
-        children: <InlineSpan>[
-          TextSpan(text: title.substring(0, at)),
-          TextSpan(text: accent, style: serif),
-          TextSpan(text: title.substring(at + accent!.length)),
-        ],
+    // Split into words, remembering which ones belong to the accent.
+    final List<(String, TextStyle)> words = <(String, TextStyle)>[];
+    void add(String text, TextStyle s) {
+      for (final String w in text.split(' ')) {
+        if (w.isNotEmpty) words.add((w, s));
+      }
+    }
+
+    if (at < 0) {
+      add(title, style);
+    } else {
+      add(title.substring(0, at), style);
+      add(accent!, serif);
+      add(title.substring(at + accent!.length), style);
+    }
+
+    // Words rise in one after another. Each sits in its own reveal, so the
+    // title still wraps naturally on narrow screens.
+    return Semantics(
+      label: title,
+      header: true,
+      child: ExcludeSemantics(
+        child: Wrap(
+          alignment: textAlign == TextAlign.center
+              ? WrapAlignment.center
+              : WrapAlignment.start,
+          crossAxisAlignment: WrapCrossAlignment.end,
+          spacing: (style.fontSize ?? 36) * 0.26,
+          children: <Widget>[
+            for (int i = 0; i < words.length; i++)
+              RevealOnScroll(
+                delay: Duration(milliseconds: 60 + 55 * i),
+                offsetY: 26,
+                duration: const Duration(milliseconds: 560),
+                child: Text(words[i].$1, style: words[i].$2),
+              ),
+          ],
+        ),
       ),
-      textAlign: textAlign,
     );
   }
 }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/animated/reveal_on_scroll.dart';
+import '../widgets/animated/scroll_linked.dart';
 import '../core/constants/app_colors.dart';
 import '../core/utils/launcher.dart';
 import '../core/utils/responsive.dart';
@@ -78,9 +78,21 @@ class _GiantName extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RevealOnScroll(
-      offsetY: 40,
-      child: SizedBox(
+    return ScrollLinked(
+      builder: (BuildContext context, double t, Widget? _) {
+        // Spread wide while the name is low on screen, gathered by the time
+        // the page bottoms out (where t settles around 0.3).
+        final double spread = ((t - 0.32) / 0.45).clamp(0.0, 1.0);
+        return Opacity(
+          opacity: 1 - spread * 0.6,
+          child: _name(letterSpacing: -4 + spread * 46),
+        );
+      },
+    );
+  }
+
+  Widget _name({required double letterSpacing}) {
+    return SizedBox(
         width: double.infinity,
         child: FittedBox(
           fit: BoxFit.fitWidth,
@@ -97,18 +109,17 @@ class _GiantName extends StatelessWidget {
             child: Text(
               PortfolioData.name.toUpperCase(),
               maxLines: 1,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Sora',
                 fontWeight: FontWeight.w700,
                 fontSize: 120,
                 height: 1,
-                letterSpacing: -4,
+                letterSpacing: letterSpacing,
                 color: Colors.white,
               ),
             ),
           ),
         ),
-      ),
     );
   }
 }

@@ -7,6 +7,7 @@ import '../core/utils/responsive.dart';
 import '../data/models.dart';
 import '../data/portfolio_data.dart';
 import '../widgets/animated/reveal_on_scroll.dart';
+import '../widgets/animated/scroll_linked.dart';
 import '../widgets/glass_card.dart';
 import '../widgets/section_shell.dart';
 import '../widgets/tag_chip.dart';
@@ -194,9 +195,17 @@ class _FloatingIllustrationState extends State<FloatingIllustration>
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
+    // Parallax: the scene lags behind the page, so it reads as a layer set
+    // back inside its card.
+    return ScrollLinked(
+      builder: (BuildContext context, double t, Widget? child) =>
+          Transform.translate(
+        offset: Offset(0, -t.clamp(-1.0, 1.0) * 18),
+        child: child,
+      ),
+      child: RepaintBoundary(
+        child: AnimatedBuilder(
+          animation: _controller,
         child: SvgPicture.asset(
           widget.asset,
           fit: BoxFit.contain,
@@ -209,6 +218,7 @@ class _FloatingIllustrationState extends State<FloatingIllustration>
             child: child,
           );
         },
+        ),
       ),
     );
   }

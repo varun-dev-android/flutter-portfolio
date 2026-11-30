@@ -50,6 +50,7 @@ class WhyHireMeSection extends StatelessWidget {
               children: <Widget>[
                 for (int i = 0; i < PortfolioData.valueProps.length; i++)
                   RevealOnScroll(
+                    scaleFrom: 0.9,
                     delay: Duration(milliseconds: 60 * (i % columns)),
                     child: _ValueCard(prop: PortfolioData.valueProps[i]),
                   ),

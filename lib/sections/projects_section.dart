@@ -10,6 +10,7 @@ import '../navigation/top_nav_bar.dart';
 import '../widgets/animated/animated_counter.dart';
 import '../widgets/animated/hover_builder.dart';
 import '../widgets/animated/reveal_on_scroll.dart';
+import '../widgets/animated/scroll_linked.dart';
 import '../widgets/buttons.dart';
 import '../widgets/glass_card.dart';
 import '../widgets/project_gallery.dart';
@@ -188,14 +189,25 @@ class ProjectShowcase extends StatelessWidget {
       desktop: 440,
     );
 
-    final Widget gallery = ProjectGallery(
-      project: project,
-      height: galleryHeight,
+    final Widget gallery = ScrollLinked(
+      // The gallery moves a touch against the scroll, separating it from
+      // the text beside it.
+      builder: (BuildContext context, double t, Widget? child) =>
+          Transform.translate(
+        offset: Offset(0, -t.clamp(-1.0, 1.0) * 34),
+        child: child,
+      ),
+      child: ProjectGallery(
+        project: project,
+        height: galleryHeight,
+      ),
     );
     final Widget details = _ProjectDetails(project: project, index: index);
 
     return RevealOnScroll(
       offsetY: 34,
+      // Alternate sides, so the list reads like a zig-zag as it scrolls in.
+      offsetX: index.isEven ? -56 : 56,
       child: Padding(
         padding: EdgeInsets.only(bottom: compact ? 56 : 84),
         child: compact

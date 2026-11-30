@@ -14,6 +14,7 @@ import '../widgets/animated/reveal_on_scroll.dart';
 import '../widgets/background/aurora_background.dart';
 import '../widgets/buttons.dart';
 import '../widgets/glass_card.dart';
+import '../widgets/animated/scroll_linked.dart';
 import '../widgets/live_phone/live_phone_demo.dart';
 import '../widgets/tag_chip.dart';
 
@@ -52,18 +53,18 @@ class HeroSection extends StatelessWidget {
                   if (compact)
                     Column(
                       children: <Widget>[
-                        const _HeroCopy(centered: true),
+                        const _ExitDrift(child: _HeroCopy(centered: true)),
                         const SizedBox(height: 44),
-                        const _HeroVisual(),
+                        const _TiltAway(child: _HeroVisual()),
                       ],
                     )
                   else
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: const <Widget>[
-                        Expanded(flex: 6, child: _HeroCopy()),
+                        Expanded(flex: 6, child: _ExitDrift(child: _HeroCopy())),
                         SizedBox(width: 48),
-                        Expanded(flex: 5, child: _HeroVisual()),
+                        Expanded(flex: 5, child: _TiltAway(child: _HeroVisual())),
                       ],
                     ),
                   SizedBox(height: compact ? 56 : 72),
@@ -74,6 +75,58 @@ class HeroSection extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// As the hero scrolls away its copy drifts up a little faster than the page
+/// and fades, so the next section seems to slide over it.
+class _ExitDrift extends StatelessWidget {
+  const _ExitDrift({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ScrollLinked(
+      child: child,
+      builder: (BuildContext context, double t, Widget? child) {
+        final double p = (-t).clamp(0.0, 1.0);
+        return Opacity(
+          opacity: (1 - p * 1.25).clamp(0.0, 1.0),
+          child: Transform.translate(offset: Offset(0, -p * 90), child: child),
+        );
+      },
+    );
+  }
+}
+
+/// The phone follows the scroll in 3D: it leans toward the reader while it
+/// rises into view and tips back, shrinking, as it leaves.
+class _TiltAway extends StatelessWidget {
+  const _TiltAway({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ScrollLinked(
+      child: child,
+      builder: (BuildContext context, double t, Widget? child) {
+        final double tilt = t.clamp(-1.0, 1.0);
+        final double away = (-t).clamp(0.0, 1.0);
+        return Transform(
+          alignment: Alignment.center,
+          transform: Matrix4.identity()
+            ..setEntry(3, 2, 0.0012)
+            ..rotateX(tilt * 0.5)
+            ..scaleByDouble(1 - away * 0.14, 1 - away * 0.14, 1, 1),
+          child: Opacity(
+            opacity: (1 - away * 1.1).clamp(0.0, 1.0),
+            child: child,
+          ),
+        );
+      },
     );
   }
 }

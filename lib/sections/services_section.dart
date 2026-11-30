@@ -48,6 +48,7 @@ class ServicesSection extends StatelessWidget {
             children: <Widget>[
               for (int i = 0; i < PortfolioData.services.length; i++)
                 RevealOnScroll(
+                  scaleFrom: 0.92,
                   delay: Duration(milliseconds: 60 * (i % columns)),
                   child: _ServiceCard(
                     service: PortfolioData.services[i],

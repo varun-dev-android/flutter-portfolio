@@ -1,6 +1,9 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
+import '../../core/utils/section_navigator.dart';
 import '../../data/models.dart';
 import '../../data/portfolio_data.dart';
 import '../tag_chip.dart';
@@ -40,17 +43,45 @@ class _SkillMarqueeState extends State<SkillMarquee>
   late final Ticker _ticker;
   Duration _last = Duration.zero;
 
+  /// The page's scroll controller, when there is one: scrolling the page
+  /// kicks the ribbon forward, like a belt the reader is pulling.
+  ScrollController? _page;
+  double _lastPage = 0;
+  double _boost = 0;
+
   @override
   void initState() {
     super.initState();
     _ticker = createTicker((Duration elapsed) {
       final double dt = (elapsed - _last).inMicroseconds / 1e6;
       _last = elapsed;
-      if (_controller.hasClients) {
-        _controller.jumpTo(_controller.offset + widget.speed * dt);
+      if (dt <= 0 || dt > 0.25) return;
+
+      final ScrollController? page = _page;
+      if (page != null && page.hasClients) {
+        final double pixels = page.position.pixels;
+        final double velocity = (pixels - _lastPage).abs() / dt;
+        _lastPage = pixels;
+        final double target = (velocity * 0.45).clamp(0.0, 520.0);
+        // Rise quickly with the scroll, then ease back to cruising speed.
+        _boost = target > _boost
+            ? _boost + (target - _boost) * math.min(1, dt * 10)
+            : _boost * math.exp(-dt * 2.6);
       }
-    })
-      ..start();
+
+      if (_controller.hasClients) {
+        _controller.jumpTo(_controller.offset + (widget.speed + _boost) * dt);
+      }
+    })..start();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _page = context
+        .getInheritedWidgetOfExactType<SectionScope>()
+        ?.notifier
+        ?.scrollController;
   }
 
   @override
