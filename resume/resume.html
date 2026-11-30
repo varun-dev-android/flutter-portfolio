@@ -12,7 +12,7 @@
   @font-face { font-family: 'Inter'; src: url('../assets/fonts/Inter-600.ttf') format('truetype'); font-weight: 600; }
   @font-face { font-family: 'Inter'; src: url('../assets/fonts/Inter-700.ttf') format('truetype'); font-weight: 700; }
 
-  @page { size: A4; margin: 9.5mm 11mm; }
+  @page { size: A4; margin: 8mm 10.5mm; }
 
   :root {
     --ink:      #10202f;
@@ -26,8 +26,8 @@
   body {
     margin: 0;
     font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-    font-size: 8.9pt;
-    line-height: 1.30;
+    font-size: 8.55pt;
+    line-height: 1.27;
     color: var(--ink);
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -58,7 +58,7 @@
 
   /* ---------- sections ---------- */
   h2 {
-    margin: 8pt 0 4pt;
+    margin: 6.5pt 0 3.5pt;
     font-size: 8.8pt;
     font-weight: 700;
     letter-spacing: 1.1pt;
@@ -96,13 +96,13 @@
   .job-meta { font-size: 8.6pt; color: var(--muted); white-space: nowrap; }
 
   ul { margin: 3pt 0 0; padding-left: 12pt; }
-  li { margin-bottom: 1.8pt; padding-left: 1pt; }
+  li { margin-bottom: 1.3pt; padding-left: 1pt; }
   li::marker { color: var(--accent); }
 
   b { font-weight: 600; }
 
   /* ---------- published apps ---------- */
-  .app { margin-bottom: 2.6pt; page-break-inside: avoid; }
+  .app { margin-bottom: 2pt; page-break-inside: avoid; }
   .app-name { font-weight: 700; }
   .app-name a { color: var(--ink); text-decoration: none; border-bottom: 0.6pt solid var(--accent); }
   .app-metric a { color: var(--accent); text-decoration: none; font-weight: 600; }
@@ -133,19 +133,23 @@
 <h2>Professional Summary</h2>
 <p class="summary">
   Flutter Developer with <b>2+ years</b> building cross-platform mobile applications, including <b>1.5 years</b>
-  professionally at Sainiweb Solutions. <b>8 apps published on Google Play</b> with <b>100,000+ combined
+  professionally at Sainiweb Solutions. <b>10 apps published on Google Play</b> with <b>100,000+ combined
   downloads</b>, plus a live Shopify App Store listing and a published WordPress plugin. Strong across the whole
-  feature — Firebase backends, REST &amp; GraphQL APIs, and complete payment flows with subscription billing,
-  automated refunds and webhooks. Cut load times <b>40%</b> while holding a smooth <b>60fps</b> UI.
+  feature — Firebase and <b>Node.js</b> backends, REST &amp; GraphQL APIs, and complete payment flows with subscription
+  billing, automated refunds and webhooks. <b>Client-facing</b>: runs requirement calls, client meetings and demos with
+  clear communication that keeps clients happy. Uses <b>AI tools (Claude AI, ChatGPT, Copilot, Cursor)</b> daily to
+  ship faster. Cut load times <b>40%</b> while holding a smooth <b>60fps</b> UI.
 </p>
 
 <h2>Technical Skills</h2>
 <div class="skill-row"><div class="skill-key">Mobile</div><div class="skill-val">Flutter, Dart, Material Design, responsive layouts, animations, 60fps performance tuning</div></div>
 <div class="skill-row"><div class="skill-key">State Management</div><div class="skill-val">GetX, Provider, Riverpod</div></div>
-<div class="skill-row"><div class="skill-key">Backend &amp; Data</div><div class="skill-val">Firebase (Auth, Firestore, Realtime DB, Cloud Storage, FCM, Crashlytics), REST APIs, GraphQL, Dio, caching &amp; error handling</div></div>
+<div class="skill-row"><div class="skill-key">Backend &amp; Data</div><div class="skill-val">Node.js (REST APIs), Firebase (Auth, Firestore, Realtime DB, Cloud Storage, FCM, Crashlytics), REST APIs, GraphQL, Dio, caching &amp; error handling</div></div>
 <div class="skill-row"><div class="skill-key">Payments</div><div class="skill-val">Razorpay, Cashfree, Stripe, PayU, PayTM, CCAvenue — subscription billing, automated refunds, webhooks, UPI, Net Banking, Wallet, EMI</div></div>
 <div class="skill-row"><div class="skill-key">E-Commerce</div><div class="skill-val">Shopify REST &amp; GraphQL, BigCommerce API, WooCommerce REST API, WordPress REST API</div></div>
-<div class="skill-row"><div class="skill-key">Integrations</div><div class="skill-val">Google Maps &amp; Geofencing, WebRTC, VedicAstroAPI, AstroSage, Google/Apple/Facebook Sign-In, Deep Linking, In-App Purchases</div></div>
+<div class="skill-row"><div class="skill-key">Integrations</div><div class="skill-val">Google Maps &amp; Geofencing, Background Location (foreground service), WebRTC, VedicAstroAPI, AstroSage, Google/Apple/Facebook Sign-In, Deep Linking, In-App Purchases</div></div>
+<div class="skill-row"><div class="skill-key">AI Tools</div><div class="skill-val">Claude AI, ChatGPT, GitHub Copilot, Cursor — prototyping, debugging &amp; code review</div></div>
+<div class="skill-row"><div class="skill-key">Client-Facing</div><div class="skill-val">Client communication, client meetings, requirement gathering, progress demos, English &amp; Hindi</div></div>
 <div class="skill-row"><div class="skill-key">Tools &amp; Release</div><div class="skill-val">Git, GitHub (branching, PR reviews, CI/CD), Android Studio, VS Code, Postman, Figma, Play Console, ASO</div></div>
 
 <h2>Professional Experience</h2>
@@ -154,24 +158,27 @@
   <div class="job-meta">Feb 2025 – Present &nbsp;·&nbsp; Kota, Rajasthan</div>
 </div>
 <ul>
-  <li>Built and shipped <b>8 production Flutter apps</b> to Google Play — astrology consultation platforms and no-code e-commerce app builders — now serving <b>100,000+ users</b>.</li>
+  <li>Built and shipped <b>production Flutter apps</b> to Google Play — astrology consultation platforms and no-code e-commerce app builders — now serving <b>100,000+ users</b>.</li>
   <li>Implemented <b>real-time chat, voice and video consultation</b> with Firebase and WebRTC, including per-minute billing, wallet balances and an astrologer earnings dashboard.</li>
   <li>Delivered <b>complete payment flows</b> with Razorpay and Cashfree — subscription billing, automated refunds and webhook handling — not just checkout screens.</li>
   <li>Developed <b>no-code app builder platforms</b> for Shopify, BigCommerce and WordPress merchants — Shopify REST &amp; GraphQL, BigCommerce, WooCommerce and WordPress REST APIs with live catalog and order syncing.</li>
-  <li>Architected apps on Firebase Auth and Firestore real-time syncing with admin panel integration, plus location-aware features using Google Maps and geofencing.</li>
+  <li>Architected apps on Firebase Auth &amp; Firestore real-time sync with admin panels, plus Google Maps geofencing.</li>
   <li>Optimised performance to a <b>40% reduction in load times</b> while holding a smooth 60fps UI.</li>
   <li>Owned releases end to end: Play Store deployments, release tracks, staged rollouts, updates and ASO.</li>
+  <li>Worked <b>directly with clients</b> — requirement calls, progress meetings and build demos — turning feedback into clear tasks and keeping every client informed from kickoff to launch.</li>
 </ul>
 
 <h2>Published Applications</h2>
-<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.astroone.customer">AstroOne</a></span> — <span class="app-tag">Talk to Astrologer</span> <span class="app-metric">· 100,000+ downloads · <a href="https://play.google.com/store/apps/details?id=com.astroone.customer">Google Play</a></span> <span class="app-desc">— Real-time chat &amp; calling with astrologers (Firebase + WebRTC), per-minute Razorpay billing with subscriptions and refunds.</span></div>
-<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.astrosaath.app">Astro Saath</a></span> — <span class="app-tag">Astrology Consultation Platform</span> <span class="app-metric">· 10,000+ downloads · <a href="https://play.google.com/store/apps/details?id=com.astrosaath.app">Google Play</a></span> <span class="app-desc">— Live consultation, birth-chart analysis, match-making and pooja booking; VedicAstroAPI and Maps-based astrologer search.</span></div>
-<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.astrosaath.astrologer">Astro Saath for Astrologer</a></span> — <span class="app-tag">Consultant Companion App</span> <span class="app-metric">· <a href="https://play.google.com/store/apps/details?id=com.astrosaath.astrologer">Google Play</a></span> <span class="app-desc">— Availability toggles for chat/call/video with per-minute rates, live request queue and an earnings dashboard.</span></div>
-<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.astrolove.horoscope">AstroLove</a></span> — <span class="app-tag">Kundli &amp; Horoscope</span> <span class="app-metric">· 1,000+ downloads · <a href="https://play.google.com/store/apps/details?id=com.astrolove.horoscope">Google Play</a></span> <span class="app-desc">— 1,000+ verified astrologers, chat/voice/video consultation, language filtering and kundli matching reports.</span></div>
-<div class="app"><span class="app-name"><a href="https://apps.shopify.com/mobix-mobile-app-builder">Mobix</a></span> — <span class="app-tag">Shopify Mobile App Builder</span> <span class="app-metric">· 34+ merchants · <a href="https://apps.shopify.com/mobix-mobile-app-builder">Shopify App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.sainiweb.appbuilder">Google Play</a></span> <span class="app-desc">— No-code drag-and-drop builder with Shopify REST &amp; GraphQL integration and real-time catalog and order syncing.</span></div>
-<div class="app"><span class="app-name"><a href="https://mobixwp.com/">Mobix WP</a></span> — <span class="app-tag">WordPress App Builder</span> <span class="app-metric">· <a href="https://mobixwp.com/">mobixwp.com</a> · <a href="https://wordpress.org/plugins/mobix-app-builder/">WordPress plugin</a> · <a href="https://play.google.com/store/apps/details?id=com.sainiweb.mobix.wp">Google Play</a></span> <span class="app-desc">— WordPress-to-app converter shipped as a plugin, integrating WooCommerce/WordPress REST APIs and payment gateways.</span></div>
-<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.sainiweb.mobix.commerce">Mobix Commerce</a></span> — <span class="app-tag">BigCommerce App Builder</span> <span class="app-metric">· <a href="https://play.google.com/store/apps/details?id=com.sainiweb.mobix.commerce">Google Play</a></span> <span class="app-desc">— Branded mobile storefronts with BigCommerce catalog and order integration plus gateway checkout.</span></div>
-<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.sainiweb.chokidaar.hrm">Chokidaar HRM</a></span> — <span class="app-tag">Security Workforce Management</span> <span class="app-metric">· <a href="https://play.google.com/store/apps/details?id=com.sainiweb.chokidaar.hrm">Google Play</a></span> <span class="app-desc">— Attendance (daily, manual, present-register), mine-punch capture and staff record management.</span></div>
+<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.disposable24x7.customer">Disposable24x7</a></span> — <span class="app-tag">Quick-Commerce App</span> <span class="app-metric">· New · <a href="https://play.google.com/store/apps/details?id=com.disposable24x7.customer">Google Play</a></span> <span class="app-desc">— Live order tracking, Maps address picker.</span></div>
+<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.disposable24x7.driver">Disposable24x7 Driver</a></span> — <span class="app-tag">Delivery Partner App</span> <span class="app-metric">· New · <a href="https://play.google.com/store/apps/details?id=com.disposable24x7.driver">Google Play</a></span> <span class="app-desc">— Background location, offline sync.</span></div>
+<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.astroone.customer">AstroOne</a></span> — <span class="app-tag">Talk to Astrologer</span> <span class="app-metric">· 100,000+ downloads · <a href="https://play.google.com/store/apps/details?id=com.astroone.customer">Google Play</a></span> <span class="app-desc">— Live chat &amp; calls (WebRTC), per-minute billing.</span></div>
+<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.astrosaath.app">Astro Saath</a></span> — <span class="app-tag">Astrology Consultation Platform</span> <span class="app-metric">· 10,000+ downloads · <a href="https://play.google.com/store/apps/details?id=com.astrosaath.app">Google Play</a></span> <span class="app-desc">— Live consultation, kundli, Maps search.</span></div>
+<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.astrosaath.astrologer">Astro Saath for Astrologer</a></span> — <span class="app-tag">Consultant Companion App</span> <span class="app-metric">· <a href="https://play.google.com/store/apps/details?id=com.astrosaath.astrologer">Google Play</a></span> <span class="app-desc">— Request queue &amp; earnings dashboard.</span></div>
+<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.astrolove.horoscope">AstroLove</a></span> — <span class="app-tag">Kundli &amp; Horoscope</span> <span class="app-metric">· 1,000+ downloads · <a href="https://play.google.com/store/apps/details?id=com.astrolove.horoscope">Google Play</a></span> <span class="app-desc">— Chat/voice/video, kundli matching.</span></div>
+<div class="app"><span class="app-name"><a href="https://apps.shopify.com/mobix-mobile-app-builder">Mobix</a></span> — <span class="app-tag">Shopify Mobile App Builder</span> <span class="app-metric">· 34+ merchants · <a href="https://apps.shopify.com/mobix-mobile-app-builder">Shopify App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.sainiweb.appbuilder">Google Play</a></span> <span class="app-desc">— No-code builder, REST &amp; GraphQL sync.</span></div>
+<div class="app"><span class="app-name"><a href="https://mobixwp.com/">Mobix WP</a></span> — <span class="app-tag">WordPress App Builder</span> <span class="app-metric">· <a href="https://mobixwp.com/">mobixwp.com</a> · <a href="https://wordpress.org/plugins/mobix-app-builder/">WordPress plugin</a> · <a href="https://play.google.com/store/apps/details?id=com.sainiweb.mobix.wp">Google Play</a></span> <span class="app-desc">— WooCommerce/WordPress to app.</span></div>
+<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.sainiweb.mobix.commerce">Mobix Commerce</a></span> — <span class="app-tag">BigCommerce App Builder</span> <span class="app-metric">· <a href="https://play.google.com/store/apps/details?id=com.sainiweb.mobix.commerce">Google Play</a></span> <span class="app-desc">— Branded BigCommerce storefront apps.</span></div>
+<div class="app"><span class="app-name"><a href="https://play.google.com/store/apps/details?id=com.sainiweb.chokidaar.hrm">Chokidaar HRM</a></span> — <span class="app-tag">Security Workforce Management</span> <span class="app-metric">· <a href="https://play.google.com/store/apps/details?id=com.sainiweb.chokidaar.hrm">Google Play</a></span> <span class="app-desc">— Attendance &amp; staff management.</span></div>
 
 <h2>Education</h2>
 <div class="edu">

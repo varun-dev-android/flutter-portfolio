@@ -26,15 +26,15 @@ void main() {
       await tester.pump(const Duration(milliseconds: 120));
     }
 
-    // Scoped to the counters themselves — bare digits like "6" also appear
-    // as line numbers in the hero's code window.
+    // Scoped to the counters themselves — bare digits like "10" also appear
+    // elsewhere on the page, such as inside the live phone demo.
     Finder counterText(String value) => find.descendant(
           of: find.byType(AnimatedCounter),
           matching: find.text(value),
         );
 
-    expect(counterText('18+'), findsOneWidget);
-    expect(counterText('6'), findsOneWidget);
+    expect(counterText('20+'), findsOneWidget);
+    expect(counterText('10'), findsOneWidget);
     expect(counterText('100K+'), findsOneWidget);
     expect(counterText('2+'), findsOneWidget);
   });

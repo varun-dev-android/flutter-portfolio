@@ -132,15 +132,49 @@ class _QuickFacts extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(
-                  Icons.badge_outlined,
-                  size: 18,
-                  color: theme.colorScheme.primary,
+                Container(
+                  width: 60,
+                  height: 60,
+                  padding: const EdgeInsets.all(2.5),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      colors: <Color>[
+                        theme.colorScheme.primary,
+                        theme.colorScheme.secondary,
+                      ],
+                    ),
+                  ),
+                  child: ClipOval(
+                    child: Image.asset(
+                      PortfolioData.avatarAsset,
+                      fit: BoxFit.cover,
+                      cacheWidth: 180,
+                      errorBuilder: (_, _, _) => Icon(
+                        Icons.person_rounded,
+                        color: theme.colorScheme.onPrimary,
+                      ),
+                    ),
+                  ),
                 ),
-                const SizedBox(width: 10),
-                Text(
-                  'Quick facts',
-                  style: theme.textTheme.titleMedium,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        PortfolioData.name,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Quick facts',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),

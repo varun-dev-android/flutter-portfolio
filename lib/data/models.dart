@@ -71,6 +71,7 @@ class Project {
     this.links = const <ProjectLink>[],
     this.screenshots = const <String>[],
     this.showcaseStyle = ShowcaseStyle.deviceFrame,
+    this.coverAsset,
   });
 
   final String name;
@@ -100,7 +101,14 @@ class Project {
   /// How [screenshots] should be presented — see [ShowcaseStyle].
   final ShowcaseStyle showcaseStyle;
 
+  /// Portrait image used where only one picture fits (the live phone demo).
+  /// Defaults to the first screenshot; set it when that one is landscape.
+  final String? coverAsset;
+
   bool get hasScreenshots => screenshots.isNotEmpty;
+
+  String? get cover =>
+      coverAsset ?? (screenshots.isEmpty ? null : screenshots.first);
 
   /// Primary destination — the first link, when there is one.
   ProjectLink? get primaryLink => links.isEmpty ? null : links.first;
@@ -151,6 +159,19 @@ class ServiceItem {
 /// A reason-to-hire card.
 class ValueProp {
   const ValueProp({
+    required this.title,
+    required this.description,
+    required this.icon,
+  });
+
+  final String title;
+  final String description;
+  final IconData icon;
+}
+
+/// One stage of the client engagement process.
+class ProcessStep {
+  const ProcessStep({
     required this.title,
     required this.description,
     required this.icon,

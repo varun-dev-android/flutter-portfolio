@@ -52,3 +52,9 @@ app.*.map.json
 
 # Stray nested repo left over in the workspace — not part of this project
 /arun-portfolio/
+
+# Separate project checked out alongside this one (has its own repo and signing key)
+mobix-wp-arun/
+
+# Raw source photo; the site uses the cropped arun-avatar.jpg / arun-profile.jpg
+assets/images/IMG_20260307_153651.jpg.jpeg

@@ -12,6 +12,7 @@ import '../sections/education_section.dart';
 import '../sections/experience_section.dart';
 import '../sections/footer_section.dart';
 import '../sections/hero_section.dart';
+import '../sections/how_i_work_section.dart';
 import '../sections/projects_section.dart';
 import '../sections/services_section.dart';
 import '../sections/skills_section.dart';
@@ -39,6 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
     'experience',
     'projects',
     'services',
+    'how-i-work',
     'why-hire-me',
     'education',
     'contact',
@@ -87,6 +89,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ExperienceSection(),
                         ProjectsSection(),
                         ServicesSection(),
+                        HowIWorkSection(),
                         WhyHireMeSection(),
                         EducationSection(),
                         ContactSection(),

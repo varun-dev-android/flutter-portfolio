@@ -8,7 +8,7 @@ A single-page portfolio website built with **Flutter Web** and **Dart**.
 flutter pub get
 flutter run -d chrome          # development
 flutter build web --release    # production bundle in build/web/
-flutter test                   # 26 tests
+flutter test                   # 34 tests
 ```
 
 Serve the release build from any static host:
@@ -46,10 +46,12 @@ lib/
 │   ├── bento_grid.dart             # packing layout behind the skills grid
 │   ├── project_gallery.dart        # paged screenshot viewer
 │   ├── device_mockup.dart          # generated mockup for projects with no shots
+│   ├── live_phone/                 # interactive Flutter app in a phone (hero)
 │   └── section_shell.dart          # section wrapper, header, responsive grid
 ├── navigation/                     # top nav bar + mobile drawer
 ├── sections/                       # hero, about, skills, experience, projects,
-│                                   # services, why-hire-me, education, contact, footer
+│                                   # services, how-i-work, why-hire-me, education,
+│                                   # contact, footer
 └── screens/home_screen.dart        # assembles the page
 ```
 
@@ -130,6 +132,7 @@ keep the new one out of search results.
 test/widget_test.dart      rendering, nav, theme toggle, form validation, content integrity
 test/responsive_test.dart  every section at 9 breakpoints (360px–1920px), overflow-free
 test/counter_test.dart     stat counters count up when scrolled into view
+test/live_phone_test.dart  phone demo: tour, tabs, app detail + back, chat
 test/assets_test.dart      the resume PDF is really bundled
                            (screenshot assets are covered in widget_test.dart)
 ```

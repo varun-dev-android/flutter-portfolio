@@ -14,6 +14,7 @@ import '../widgets/animated/reveal_on_scroll.dart';
 import '../widgets/background/aurora_background.dart';
 import '../widgets/buttons.dart';
 import '../widgets/glass_card.dart';
+import '../widgets/live_phone/live_phone_demo.dart';
 import '../widgets/tag_chip.dart';
 
 /// Above-the-fold introduction: name, positioning line, calls to action and a
@@ -353,20 +354,54 @@ class _DownloadResumeButtonState extends State<_DownloadResumeButton> {
   }
 }
 
-/// Glass "editor window" showing a small, real Dart snippet plus floating
-/// technology chips — a Flutter-native alternative to stock illustration.
+/// A live Flutter app running in a drawn phone, with a caption inviting the
+/// visitor to use it and the core stack as chips underneath.
 class _HeroVisual extends StatelessWidget {
   const _HeroVisual();
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+
     return RevealOnScroll(
       delay: const Duration(milliseconds: 260),
       offsetY: 36,
       child: Column(
         children: <Widget>[
-          const _CodeWindow(),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(999),
+              color: theme.colorScheme.primary.withValues(alpha: 0.1),
+              border: Border.all(
+                color: theme.colorScheme.primary.withValues(alpha: 0.3),
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Icon(
+                  Icons.touch_app_outlined,
+                  size: 15,
+                  color: theme.colorScheme.primary,
+                ),
+                const SizedBox(width: 7),
+                Flexible(
+                  child: Text(
+                    PortfolioData.phoneDemoCaption,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: theme.colorScheme.primary,
+                      fontSize: 12,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 22),
+          const LivePhoneDemo(),
+          const SizedBox(height: 24),
           Wrap(
             spacing: 10,
             runSpacing: 10,
@@ -386,205 +421,6 @@ class _HeroVisual extends StatelessWidget {
     );
   }
 }
-
-class _CodeWindow extends StatelessWidget {
-  const _CodeWindow();
-
-  /// Rendered line-by-line so keywords, strings and comments can be coloured
-  /// without pulling in a syntax-highlighting package.
-  static const List<List<(String, _Tok)>> _lines = <List<(String, _Tok)>>[
-    <(String, _Tok)>[
-      ('class ', _Tok.keyword),
-      ('ArunSuman ', _Tok.type),
-      ('extends ', _Tok.keyword),
-      ('Developer {', _Tok.type),
-    ],
-    <(String, _Tok)>[
-      ('  final ', _Tok.keyword),
-      ('role = ', _Tok.plain),
-      ("'Flutter Developer'", _Tok.string),
-      (';', _Tok.plain),
-    ],
-    <(String, _Tok)>[
-      ('  final ', _Tok.keyword),
-      ('shipped = ', _Tok.plain),
-      ('6', _Tok.number),
-      (';  ', _Tok.plain),
-      ('// apps on Play Store', _Tok.comment),
-    ],
-    <(String, _Tok)>[('', _Tok.plain)],
-    <(String, _Tok)>[
-      ('  @override', _Tok.annotation),
-    ],
-    <(String, _Tok)>[
-      ('  Widget ', _Tok.type),
-      ('build(', _Tok.plain),
-      ('BuildContext ', _Tok.type),
-      ('context) {', _Tok.plain),
-    ],
-    <(String, _Tok)>[
-      ('    return ', _Tok.keyword),
-      ('ScalableApp', _Tok.type),
-      ('(', _Tok.plain),
-    ],
-    <(String, _Tok)>[
-      ('      state: ', _Tok.plain),
-      ('Riverpod', _Tok.type),
-      ('.', _Tok.plain),
-      ('managed', _Tok.plain),
-      (',', _Tok.plain),
-    ],
-    <(String, _Tok)>[
-      ('      backend: ', _Tok.plain),
-      ('Firebase', _Tok.type),
-      ('.', _Tok.plain),
-      ('realtime', _Tok.plain),
-      (',', _Tok.plain),
-    ],
-    <(String, _Tok)>[
-      ('      fps: ', _Tok.plain),
-      ('60', _Tok.number),
-      (',', _Tok.plain),
-    ],
-    <(String, _Tok)>[('    );', _Tok.plain)],
-    <(String, _Tok)>[('  }', _Tok.plain)],
-    <(String, _Tok)>[('}', _Tok.type)],
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-    final bool isDark = theme.brightness == Brightness.dark;
-
-    return GlassCard(
-      interactive: false,
-      padding: EdgeInsets.zero,
-      borderRadius: 18,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          // Title bar with traffic lights.
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.04)
-                  : Colors.black.withValues(alpha: 0.03),
-              border: Border(
-                bottom: BorderSide(color: theme.colorScheme.outline),
-              ),
-            ),
-            child: Row(
-              children: <Widget>[
-                for (final Color c in <Color>[
-                  const Color(0xFFFF5F57),
-                  const Color(0xFFFEBC2E),
-                  const Color(0xFF28C840),
-                ])
-                  Padding(
-                    padding: const EdgeInsets.only(right: 7),
-                    child: Container(
-                      width: 10,
-                      height: 10,
-                      decoration:
-                          BoxDecoration(shape: BoxShape.circle, color: c),
-                    ),
-                  ),
-                const SizedBox(width: 10),
-                Text(
-                  'arun_suman.dart',
-                  style: theme.textTheme.bodySmall?.copyWith(fontSize: 12),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 18, 16, 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                for (int i = 0; i < _lines.length; i++)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 2.5),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        SizedBox(
-                          width: 26,
-                          child: Text(
-                            '${i + 1}',
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              fontSize: 11.5,
-                              color: theme.colorScheme.onSurfaceVariant
-                                  .withValues(alpha: 0.45),
-                              fontFeatures: const <FontFeature>[
-                                FontFeature.tabularFigures(),
-                              ],
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          child: RichText(
-                            text: TextSpan(
-                              children: <InlineSpan>[
-                                for (final (String text, _Tok tok) in _lines[i])
-                                  TextSpan(
-                                    text: text,
-                                    style: _styleFor(tok, theme),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  TextStyle _styleFor(_Tok token, ThemeData theme) {
-    final bool isDark = theme.brightness == Brightness.dark;
-    final TextStyle base = TextStyle(
-      fontFamily: 'monospace',
-      fontFamilyFallback: const <String>['Menlo', 'Consolas', 'monospace'],
-      fontSize: 13,
-      height: 1.5,
-    );
-
-    return switch (token) {
-      _Tok.keyword => base.copyWith(
-          color: isDark ? const Color(0xFFC792EA) : const Color(0xFF8B2FBF),
-          fontWeight: FontWeight.w600,
-        ),
-      _Tok.type => base.copyWith(
-          color: isDark ? const Color(0xFF64D2FF) : const Color(0xFF0B6FBF),
-          fontWeight: FontWeight.w600,
-        ),
-      _Tok.string => base.copyWith(
-          color: isDark ? const Color(0xFF7BD88F) : const Color(0xFF1F7A3D),
-        ),
-      _Tok.number => base.copyWith(
-          color: isDark ? const Color(0xFFF6A55C) : const Color(0xFFB35309),
-        ),
-      _Tok.comment => base.copyWith(
-          color: theme.colorScheme.onSurfaceVariant
-              .withValues(alpha: isDark ? 0.6 : 0.75),
-          fontStyle: FontStyle.italic,
-        ),
-      _Tok.annotation => base.copyWith(
-          color: isDark ? const Color(0xFFF0B429) : const Color(0xFF9A6A00),
-        ),
-      _Tok.plain => base.copyWith(color: theme.colorScheme.onSurface),
-    };
-  }
-}
-
-enum _Tok { keyword, type, string, number, comment, annotation, plain }
 
 /// Four headline numbers under the hero, each counting up on first view.
 class _StatsStrip extends StatelessWidget {

@@ -181,6 +181,8 @@ void main() {
           'AstroLove',
           'AstroOne',
           'Astro Saath for Astrologer',
+          'Disposable24x7',
+          'Disposable24x7 Driver',
         ]),
       );
     });
@@ -229,6 +231,7 @@ void main() {
           'Dio', 'GetX', 'Provider', 'Riverpod', 'Google Maps API',
           'Payment Gateways', 'GraphQL', 'Shopify', 'BigCommerce',
           'WooCommerce', 'Git', 'GitHub', 'Postman', 'Figma',
+          'Node.js', 'Claude AI', 'Client Communication',
         ]),
       );
 

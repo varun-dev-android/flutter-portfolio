@@ -67,7 +67,16 @@ class PortfolioData {
     'Mobix WP': '${_playStore}com.sainiweb.mobix.wp',
     'Astro Saath for Astrologer': '${_playStore}com.astrosaath.astrologer',
     'Chokidaar HRM': '${_playStore}com.sainiweb.chokidaar.hrm',
+    'Disposable24x7': '${_playStore}com.disposable24x7.customer',
+    'Disposable24x7 Driver': '${_playStore}com.disposable24x7.driver',
   };
+
+  /// Headshot used by the About card and the live phone demo.
+  static const String avatarAsset = 'assets/images/arun-avatar.jpg';
+  static const String portraitAsset = 'assets/images/arun-profile.jpg';
+
+  /// Apps currently live on Google Play — the number every headline quotes.
+  static int get playStoreAppCount => playStoreUrls.length;
 
   /// Résumé shipped from `assets/resume/`. Replace the placeholder file with
   /// the real PDF, keeping the same filename.
@@ -98,13 +107,16 @@ class PortfolioData {
     'Mobile App Developer',
     'Cross-Platform Engineer',
     'Firebase & API Specialist',
+    'Client-Facing Developer',
+    'AI-Assisted Engineer',
   ];
 
   static const String heroSummary =
-      'I build and ship cross-platform mobile applications with Flutter — '
-      '6 apps live on the Google Play Store with a combined 100,000+ downloads. '
-      'Firebase backends, multi-gateway payments, REST & GraphQL APIs, and '
-      'interfaces that stay at a smooth 60fps.';
+      'I build and ship cross-platform mobile apps with Flutter — 10 apps live '
+      'on Google Play with 100,000+ combined downloads. I work directly with '
+      'clients from the first call to launch, back the app with Firebase or '
+      'Node.js APIs, and use AI tools like Claude to deliver faster without '
+      'cutting corners.';
 
   static const List<String> aboutParagraphs = <String>[
     'I am a Flutter Developer based in Kota, Rajasthan, with hands-on '
@@ -122,6 +134,16 @@ class PortfolioData {
         'current product suite I cut load times by 40% while holding a smooth '
         '60fps UI. I also own the release side — Play Store deployments, '
         'release tracks, staged updates and app store optimisation.',
+    'I work directly with clients. I run requirement calls and progress '
+        'meetings, demo builds as they come together and turn feedback into '
+        'clear tasks, so nobody is surprised on launch day. Clients get '
+        'straight answers in plain language, and that is a big part of why '
+        'they stay happy with the work.',
+    'I am comfortable on the backend too: Node.js REST APIs alongside '
+        'Firebase. AI tools are part of my daily workflow — Claude AI, '
+        'ChatGPT, GitHub Copilot and Cursor help me prototype, debug and '
+        'review faster, and every line still gets reviewed by me before it '
+        'ships.',
   ];
 
   /// Quick-facts grid in the About section.
@@ -132,6 +154,8 @@ class PortfolioData {
     'Professional': '$professionalExperience Years — Sainiweb Solutions',
     'Education': 'BCA — University of Kota',
     'Location': location,
+    'Strengths': 'Client communication & meetings',
+    'AI tools': 'Claude AI, ChatGPT, Copilot, Cursor',
     'Languages': 'English, Hindi',
     'Open to work': 'Yes — $preferredRoles',
     'Email': email,
@@ -139,13 +163,13 @@ class PortfolioData {
 
   static const List<StatItem> stats = <StatItem>[
     StatItem(
-      value: 18,
+      value: 20,
       suffix: '+',
       label: 'Projects Completed',
       icon: Icons.workspace_premium_outlined,
     ),
     StatItem(
-      value: 6,
+      value: 10,
       label: 'Apps on Play Store',
       icon: Icons.shop_outlined,
     ),
@@ -230,6 +254,59 @@ class PortfolioData {
           name: 'Dio',
           icon: Icons.swap_horiz_rounded,
           color: Color(0xFF14B8A6),
+        ),
+        Skill(
+          name: 'Node.js',
+          icon: Icons.dns_outlined,
+          color: Color(0xFF5FA04E),
+          note: 'REST APIs and backend services',
+        ),
+      ],
+    ),
+    SkillGroup(
+      title: 'AI-Assisted Development',
+      skills: <Skill>[
+        Skill(
+          name: 'Claude AI',
+          icon: Icons.auto_awesome_outlined,
+          color: Color(0xFFD97757),
+          note: 'Daily pair-programmer for building, debugging & review',
+        ),
+        Skill(
+          name: 'ChatGPT',
+          icon: Icons.chat_outlined,
+          color: Color(0xFF10A37F),
+        ),
+        Skill(
+          name: 'GitHub Copilot',
+          icon: Icons.smart_toy_outlined,
+          color: Color(0xFF8957E5),
+        ),
+        Skill(
+          name: 'Cursor',
+          icon: Icons.edit_note_rounded,
+          color: Color(0xFF64748B),
+        ),
+      ],
+    ),
+    SkillGroup(
+      title: 'Client-Facing',
+      skills: <Skill>[
+        Skill(
+          name: 'Client Communication',
+          icon: Icons.forum_outlined,
+          color: Color(0xFF0EA5E9),
+          note: 'Clear updates in plain language',
+        ),
+        Skill(
+          name: 'Client Meetings',
+          icon: Icons.video_call_outlined,
+          color: Color(0xFF6366F1),
+        ),
+        Skill(
+          name: 'Requirement Gathering',
+          icon: Icons.checklist_rounded,
+          color: Color(0xFF22C55E),
         ),
       ],
     ),
@@ -331,8 +408,8 @@ class PortfolioData {
         'Flutter',
         'Dart',
         'Firestore',
-        'Payment Gateways',
-        'REST APIs',
+        'Node.js',
+        'Claude AI',
       ].map(skillNamed).toList(growable: false);
 
   /// Every skill paired with the group it belongs to, in display order.
@@ -376,6 +453,12 @@ class PortfolioData {
             'while maintaining smooth 60fps UI.',
         'Managed Google Play Store deployments, release tracks, app updates, '
             'and app store optimization (ASO).',
+        'Worked directly with clients through requirement calls, progress '
+            'meetings and build demos, turning feedback into clear tasks and '
+            'keeping every client informed from kickoff to launch.',
+        'Used AI tools (Claude AI, ChatGPT, GitHub Copilot, Cursor) every '
+            'day to speed up building, debugging and code review, with every '
+            'change reviewed before release.',
       ],
     ),
   ];
@@ -424,6 +507,77 @@ class PortfolioData {
             'Per-minute billing with subscription and refund support',
             'Astrologer directory with profiles, ratings and availability',
             'Kundli generation, match-making and daily horoscope',
+          ],
+        ),
+        Project(
+          name: 'Disposable24x7',
+          tagline: 'Quick-Commerce App for Disposable Supplies',
+          metric: 'New · Live on Play Store',
+          icon: Icons.shopping_cart_checkout_rounded,
+          accent: const Color(0xFF22A447),
+          links: <ProjectLink>[
+            _playLink('Disposable24x7'),
+            const ProjectLink(
+              label: 'disposable24x7.com',
+              url: 'https://disposable24x7.com/',
+              icon: Icons.public_outlined,
+            ),
+          ],
+          showcaseStyle: ShowcaseStyle.poster,
+          screenshots: const <String>[
+            'assets/images/disposable-2.jpg',
+            'assets/images/disposable-1.jpg',
+          ],
+          description:
+              'Order disposable essentials — cups, plates, containers and '
+              'packaging — for shops, caterers and homes in Kota, delivered in '
+              'minutes. One of three connected apps (customer, delivery '
+              'partner and admin) sharing a single REST backend.',
+          technologies: <String>[
+            'Flutter',
+            'Dart',
+            'Google Maps API',
+            'REST API',
+            'FCM',
+          ],
+          features: <String>[
+            '+91 OTP login, category browsing, smart cart & quick checkout',
+            'Google Maps address picker with search and pin-drop',
+            'Live order tracking with rider location, ETA, call & chat',
+            'Push notifications and in-app updates',
+          ],
+        ),
+        Project(
+          name: 'Disposable24x7 Driver',
+          tagline: 'Delivery Partner App',
+          metric: 'New · Live on Play Store',
+          icon: Icons.delivery_dining_outlined,
+          accent: const Color(0xFF16A34A),
+          links: <ProjectLink>[_playLink('Disposable24x7 Driver')],
+          showcaseStyle: ShowcaseStyle.poster,
+          screenshots: const <String>[
+            'assets/images/disposable-driver-1.jpg',
+            'assets/images/disposable-driver-2.jpg',
+            'assets/images/disposable-driver-3.jpg',
+            'assets/images/disposable-driver-4.jpg',
+          ],
+          description:
+              'The rider side of Disposable24x7: accept orders, navigate to '
+              'the store and the customer, collect cash and prove delivery — '
+              'built for one-handed use outdoors, on patchy networks.',
+          technologies: <String>[
+            'Flutter',
+            'Dart',
+            'Google Maps API',
+            'Background Location',
+            'REST API',
+          ],
+          features: <String>[
+            'Accept or decline new orders within 30 seconds',
+            'Background location via a foreground service, with an offline '
+                'queue that syncs when the network returns',
+            'Delivery proof with OTP and photo; COD summary',
+            'Earnings, wallet and KYC in one place',
           ],
         ),
         Project(
@@ -505,6 +659,7 @@ class PortfolioData {
             ),
           ],
           showcaseStyle: ShowcaseStyle.poster,
+          coverAsset: 'assets/images/mobix-2.jpg',
           screenshots: const <String>[
             'assets/images/mobix-1.jpg',
             'assets/images/mobix-5.jpg',
@@ -550,6 +705,7 @@ class PortfolioData {
             ),
           ],
           showcaseStyle: ShowcaseStyle.poster,
+          coverAsset: 'assets/images/mobix-wp-2.jpg',
           screenshots: const <String>[
             'assets/images/mobix-wp-1.jpg',
             'assets/images/mobix-wp-3.jpg',
@@ -734,8 +890,8 @@ class PortfolioData {
           'and error states that users never have to think about.',
       deliverables: <String>[
         'REST & GraphQL integration',
+        'Node.js REST APIs',
         'Caching & error handling',
-        'Third-party API integration',
       ],
     ),
     ServiceItem(
@@ -761,9 +917,25 @@ class PortfolioData {
       title: 'Shipped, not just built',
       icon: Icons.verified_outlined,
       description:
-          '6 apps published and maintained on the Google Play Store with a '
+          '10 apps published and maintained on the Google Play Store with a '
           'combined 100,000+ downloads — real users, real releases, real '
           'production bugs fixed.',
+    ),
+    ValueProp(
+      title: 'Clients enjoy working with me',
+      icon: Icons.handshake_outlined,
+      description:
+          'I join client calls, run meetings and demo progress myself. '
+          'Clear updates, honest timelines and no jargon keep clients informed '
+          'and happy.',
+    ),
+    ValueProp(
+      title: 'AI-accelerated, human-reviewed',
+      icon: Icons.auto_awesome_outlined,
+      description:
+          'Claude AI, ChatGPT, Copilot and Cursor are part of my daily '
+          'workflow. I ship faster, and I review every change before it '
+          'goes out.',
     ),
     ValueProp(
       title: 'Payments are not a black box',
@@ -783,22 +955,44 @@ class PortfolioData {
       title: 'Full feature ownership',
       icon: Icons.layers_outlined,
       description:
-          'Comfortable across the stack a feature touches: Firebase backend, '
-          'REST/GraphQL APIs, state management and the UI on top.',
+          'Comfortable across the whole stack a feature touches: Firebase or '
+          'Node.js backend, REST/GraphQL APIs, state management and the UI, '
+          'in clean, reviewed Dart.',
     ),
-    ValueProp(
-      title: 'Clean, maintainable code',
-      icon: Icons.auto_fix_high_outlined,
+  ];
+
+  // =======================================================================
+  // How I work with clients
+  // =======================================================================
+
+  static const List<ProcessStep> processSteps = <ProcessStep>[
+    ProcessStep(
+      title: 'Discovery call',
+      icon: Icons.call_outlined,
       description:
-          'Readable, well-structured Dart with Git-based workflows — '
-          'branching, PR reviews and CI/CD.',
+          'I meet the client to understand the business, the users and what '
+          'success looks like, then ask the questions that save rework later.',
     ),
-    ValueProp(
-      title: 'Fast without cutting corners',
-      icon: Icons.bolt_rounded,
+    ProcessStep(
+      title: 'Scope & plan',
+      icon: Icons.assignment_outlined,
       description:
-          'Known for shipping features quickly without compromising app '
-          'performance or code quality.',
+          'Screens, features and milestones in writing, with honest '
+          'timelines, so both sides agree on what is being built.',
+    ),
+    ProcessStep(
+      title: 'Build & demo',
+      icon: Icons.phone_android_rounded,
+      description:
+          'Regular progress meetings and test builds on the client\'s own '
+          'phone. Feedback becomes tasks the same day.',
+    ),
+    ProcessStep(
+      title: 'Launch & support',
+      icon: Icons.rocket_launch_outlined,
+      description:
+          'Play Store release, monitoring and quick fixes after launch. '
+          'Clients always know who to message.',
     ),
   ];
 
@@ -857,7 +1051,38 @@ class PortfolioData {
   static const String contactPitch =
       'I am currently open to Flutter Developer and Mobile App Developer '
       'roles. If you have a role, a product idea, or an app that needs '
-      'shipping, my inbox is open.';
+      'shipping, my inbox is open and I am happy to jump on a call.';
+
+  // =======================================================================
+  // Live phone demo (hero)
+  // =======================================================================
+
+  static const String phoneDemoCaption =
+      'This phone is a live Flutter app. Tap, swipe and explore.';
+
+  static const String phoneAboutBlurb =
+      'I build Flutter apps end to end and work with clients directly, '
+      'from the first call to the Play Store launch.';
+
+  /// Short résumé lines sized for the phone screen.
+  static const List<String> phoneResumeHighlights = <String>[
+    '10 apps shipped to Google Play',
+    '100K+ users on astrology & e-commerce apps',
+    'Payments, subscriptions, refunds & webhooks',
+    'Client calls, meetings & weekly demos',
+    '40% faster load times at a smooth 60fps',
+  ];
+
+  /// Messages "Arun" sends in the phone's chat screen, in order.
+  static const List<String> phoneChatMessages = <String>[
+    "Hi! I'm Arun, a Flutter developer from Kota.",
+    "I've shipped 10 apps on Google Play with 100K+ downloads.",
+    'I talk to clients directly: calls, meetings and demos. My clients '
+        'stay happy.',
+    'I also build Node.js APIs and use Claude AI and other AI tools daily '
+        'to ship faster.',
+    'Want to build something together?',
+  ];
 
   static const String footerNote =
       'Designed & built from scratch with Flutter Web and Dart.';

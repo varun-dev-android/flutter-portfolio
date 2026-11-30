@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'viewport_trigger.dart';
@@ -61,13 +63,19 @@ class _RevealOnScrollState extends State<RevealOnScroll>
       _controller.forward();
       return;
     }
-    Future<void>.delayed(widget.delay, () {
+    // A Timer rather than Future.delayed so dispose can cancel it: an
+    // element scrolled past and unmounted inside its delay would otherwise
+    // leave a callback pending.
+    _delayTimer = Timer(widget.delay, () {
       if (mounted) _controller.forward();
     });
   }
 
+  Timer? _delayTimer;
+
   @override
   void dispose() {
+    _delayTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }
