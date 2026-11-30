@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../core/constants/app_colors.dart';
+import '../widgets/brand_avatar.dart';
 import '../core/theme/theme_controller.dart';
 import '../core/utils/launcher.dart';
 import '../core/utils/section_navigator.dart';
@@ -32,22 +32,7 @@ class MobileNavDrawer extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(22, 22, 14, 10),
               child: Row(
                 children: <Widget>[
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      gradient: AppColors.primaryGradient,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      'AS',
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: Colors.white,
-                        fontFamily: 'Sora',
-                      ),
-                    ),
-                  ),
+                  const BrandAvatar(size: 42),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(

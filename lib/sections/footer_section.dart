@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/brand_avatar.dart';
 import '../widgets/animated/scroll_linked.dart';
 import '../core/constants/app_colors.dart';
 import '../core/utils/launcher.dart';
@@ -134,24 +135,7 @@ class _FooterIdentity extends StatelessWidget {
       children: <Widget>[
         Row(
           children: <Widget>[
-            Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(
-                gradient: AppColors.primaryGradient,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              alignment: Alignment.center,
-              child: const Text(
-                'AS',
-                style: TextStyle(
-                  fontFamily: 'Sora',
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
-                  fontSize: 15,
-                ),
-              ),
-            ),
+            const BrandAvatar(size: 46),
             const SizedBox(width: 14),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,

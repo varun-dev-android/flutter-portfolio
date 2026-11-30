@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
+import '../widgets/brand_avatar.dart';
 import '../core/constants/app_colors.dart';
 import '../core/theme/theme_controller.dart';
 import '../core/utils/responsive.dart';
@@ -132,33 +133,7 @@ class _Wordmark extends StatelessWidget {
         return Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 240),
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(
-                gradient: AppColors.primaryGradient,
-                borderRadius: BorderRadius.circular(11),
-                boxShadow: hovered
-                    ? <BoxShadow>[
-                        BoxShadow(
-                          color: AppColors.brand.withValues(alpha: 0.5),
-                          blurRadius: 18,
-                          offset: const Offset(0, 6),
-                        ),
-                      ]
-                    : null,
-              ),
-              alignment: Alignment.center,
-              child: Text(
-                'AS',
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: Colors.white,
-                  fontFamily: 'Sora',
-                  fontSize: 14,
-                ),
-              ),
-            ),
+            BrandAvatar(size: 40, glow: hovered),
             const SizedBox(width: 12),
             // Bounded rather than flexible: the wordmark keeps its natural
             // size next to the nav rail, but its text still has a ceiling to
