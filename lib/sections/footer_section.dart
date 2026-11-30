@@ -219,7 +219,7 @@ class _FooterLinks extends StatelessWidget {
                       width: hovered ? 14 : 0,
                       height: 1,
                       margin: EdgeInsets.only(right: hovered ? 8 : 0),
-                      color: AppColors.dartTeal,
+                      color: AppColors.brandAccent,
                     ),
                     Text(
                       item.label,
@@ -361,7 +361,7 @@ class _FooterBottomBar extends StatelessWidget {
         Icon(
           Icons.flutter_dash,
           size: 15,
-          color: AppColors.dartTeal.withValues(alpha: 0.8),
+          color: AppColors.brandAccent.withValues(alpha: 0.8),
         ),
         const SizedBox(width: 8),
         // Flexible so the note wraps on narrow footers rather than pushing

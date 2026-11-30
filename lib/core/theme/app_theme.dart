@@ -26,14 +26,14 @@ class AppTheme {
     final Color textSecondary =
         isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
     final Color border = isDark ? AppColors.darkBorder : AppColors.lightBorder;
-    final Color primary = isDark ? AppColors.flutterSky : AppColors.flutterBlue;
+    final Color primary = isDark ? AppColors.brandLight : AppColors.brand;
 
     final ColorScheme scheme = ColorScheme(
       brightness: brightness,
       primary: primary,
-      onPrimary: isDark ? const Color(0xFF04121F) : Colors.white,
-      secondary: AppColors.dartTeal,
-      onSecondary: const Color(0xFF04121F),
+      onPrimary: isDark ? const Color(0xFF1C1530) : Colors.white,
+      secondary: AppColors.brandAccent,
+      onSecondary: Colors.white,
       tertiary: AppColors.accentMint,
       onTertiary: const Color(0xFF04121F),
       error: const Color(0xFFE5484D),
@@ -49,7 +49,7 @@ class AppTheme {
       scrim: Colors.black,
       inverseSurface: isDark ? AppColors.lightSurface : AppColors.darkSurface,
       onInverseSurface: isDark ? AppColors.lightTextPrimary : AppColors.darkTextPrimary,
-      inversePrimary: isDark ? AppColors.flutterNavy : AppColors.flutterSky,
+      inversePrimary: isDark ? AppColors.brandDeep : AppColors.brandLight,
     );
 
     final TextTheme text = _textTheme(textPrimary, textSecondary);

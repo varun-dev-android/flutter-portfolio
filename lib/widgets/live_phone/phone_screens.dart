@@ -85,10 +85,10 @@ class PhoneApp extends StatelessWidget {
     final bool isDark = brightness == Brightness.dark;
 
     final ColorScheme scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.flutterBlue,
+      seedColor: AppColors.brand,
       brightness: brightness,
     ).copyWith(
-      primary: isDark ? AppColors.flutterSky : AppColors.flutterBlue,
+      primary: isDark ? AppColors.brandLight : AppColors.brand,
       surface: isDark ? const Color(0xFF0C1220) : const Color(0xFFF5F7FB),
       surfaceContainerHighest:
           isDark ? const Color(0xFF172036) : const Color(0xFFE7ECF5),
@@ -350,7 +350,7 @@ class _Avatar extends StatelessWidget {
               fit: BoxFit.cover,
               cacheWidth: 240,
               errorBuilder: (_, _, _) => Container(
-                color: AppColors.flutterNavy,
+                color: AppColors.brandDeep,
                 alignment: Alignment.center,
                 child: Text(
                   'AS',
@@ -489,9 +489,9 @@ class _HomeScreen extends StatelessWidget {
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: <Color>[
-                          AppColors.flutterNavy,
-                          AppColors.flutterBlue,
-                          AppColors.dartTeal,
+                          AppColors.brandDeep,
+                          AppColors.brand,
+                          AppColors.brandAccent,
                         ],
                       ),
                       borderRadius: BorderRadius.vertical(
@@ -653,7 +653,7 @@ class _HomeScreen extends StatelessWidget {
                     _QuickAction(
                       icon: Icons.apps_rounded,
                       label: 'My apps',
-                      color: AppColors.flutterBlue,
+                      color: AppColors.brand,
                       onTap: () => onNavigate(PhoneTab.apps.index),
                     ),
                     const SizedBox(width: 10),
@@ -1591,7 +1591,7 @@ class _EducationPane extends StatelessWidget {
           icon: Icons.forum_outlined,
           title: 'Client communication',
           subtitle: 'Calls, meetings & demos',
-          color: Color(0xFF0EA5E9),
+          color: Color(0xFFEC4899),
         ),
         const SizedBox(height: 10),
         const _InfoCard(

@@ -15,6 +15,8 @@ class RevealOnScroll extends StatefulWidget {
     required this.child,
     this.delay = Duration.zero,
     this.offsetY = 28,
+    this.offsetX = 0,
+    this.scaleFrom = 1,
     this.duration = const Duration(milliseconds: 620),
   });
 
@@ -25,6 +27,13 @@ class RevealOnScroll extends StatefulWidget {
 
   /// Distance in logical pixels the child travels upward as it appears.
   final double offsetY;
+
+  /// Horizontal travel; negative slides in from the left, positive from the
+  /// right. Used to alternate cards so a list does not all rise the same way.
+  final double offsetX;
+
+  /// Starting scale, grown to 1 — e.g. 0.92 for a gentle "pop" in.
+  final double scaleFrom;
 
   final Duration duration;
 
@@ -90,10 +99,22 @@ class _RevealOnScrollState extends State<RevealOnScroll>
         // the animation — only the transform changes.
         child: widget.child,
         builder: (BuildContext context, Widget? child) {
-          return Transform.translate(
-            offset: Offset(0, _slide.value),
+          final double t = 1 - _slide.value / (widget.offsetY == 0 ? 1 : widget.offsetY);
+          final double progress = widget.offsetY == 0 ? _fade.value : t;
+          Widget out = Transform.translate(
+            offset: Offset(
+              widget.offsetX * (1 - progress),
+              widget.offsetY == 0 ? 0 : _slide.value,
+            ),
             child: child,
           );
+          if (widget.scaleFrom != 1) {
+            out = Transform.scale(
+              scale: widget.scaleFrom + (1 - widget.scaleFrom) * progress,
+              child: out,
+            );
+          }
+          return out;
         },
       ),
     );

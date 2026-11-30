@@ -139,7 +139,7 @@ class _DeviceFrame extends StatelessWidget {
               ),
               boxShadow: <BoxShadow>[
                 BoxShadow(
-                  color: AppColors.flutterBlue
+                  color: AppColors.brand
                       .withValues(alpha: isDark ? 0.35 : 0.22),
                   blurRadius: 60,
                   spreadRadius: -6,

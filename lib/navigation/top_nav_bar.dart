@@ -142,7 +142,7 @@ class _Wordmark extends StatelessWidget {
                 boxShadow: hovered
                     ? <BoxShadow>[
                         BoxShadow(
-                          color: AppColors.flutterBlue.withValues(alpha: 0.5),
+                          color: AppColors.brand.withValues(alpha: 0.5),
                           blurRadius: 18,
                           offset: const Offset(0, 6),
                         ),
@@ -306,7 +306,7 @@ class _HireMeButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(11),
             boxShadow: <BoxShadow>[
               BoxShadow(
-                color: AppColors.flutterBlue
+                color: AppColors.brand
                     .withValues(alpha: hovered ? 0.46 : 0.24),
                 blurRadius: hovered ? 22 : 12,
                 offset: const Offset(0, 6),

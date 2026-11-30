@@ -175,11 +175,19 @@ class ProcessStep {
     required this.title,
     required this.description,
     required this.icon,
+    required this.illustration,
+    required this.tint,
   });
 
   final String title;
   final String description;
   final IconData icon;
+
+  /// SVG scene in `assets/illustrations/` that shows the step at a glance.
+  final String illustration;
+
+  /// Accent behind the illustration and on the step badge.
+  final Color tint;
 }
 
 /// A qualification in the Education section.

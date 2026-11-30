@@ -11,6 +11,7 @@ dependencies:
     sdk: flutter
   # Only external dependency: needed to open mailto:, tel: and external URLs
   # from the contact section and project links.
+  flutter_svg: ^2.3.4
   url_launcher: ^6.3.1
   # Browser APIs used to hand the resume PDF to the user as a download.
   web: ^1.1.1
@@ -25,6 +26,7 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/illustrations/
     - assets/resume/
 
   fonts:

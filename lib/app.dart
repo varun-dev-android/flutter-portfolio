@@ -15,7 +15,7 @@ class PortfolioApp extends StatefulWidget {
 }
 
 class _PortfolioAppState extends State<PortfolioApp> {
-  final ThemeController _themeController = ThemeController(ThemeMode.dark);
+  final ThemeController _themeController = ThemeController(ThemeMode.light);
 
   @override
   void dispose() {

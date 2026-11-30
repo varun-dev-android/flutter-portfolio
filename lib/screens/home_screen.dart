@@ -18,6 +18,7 @@ import '../sections/services_section.dart';
 import '../sections/skills_section.dart';
 import '../sections/why_hire_me_section.dart';
 import '../widgets/animated/hover_builder.dart';
+import '../widgets/animated/skill_marquee.dart';
 import '../widgets/background/aurora_background.dart';
 
 /// The single page. Every section is stacked in one scroll view and reached
@@ -36,11 +37,11 @@ class _HomeScreenState extends State<HomeScreen> {
   static const List<String> _sectionIds = <String>[
     'home',
     'about',
+    'how-i-work',
     'skills',
     'experience',
     'projects',
     'services',
-    'how-i-work',
     'why-hire-me',
     'education',
     'contact',
@@ -84,12 +85,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: const Column(
                       children: <Widget>[
                         HeroSection(),
+                        SkillMarquee(),
                         AboutSection(),
+                        HowIWorkSection(),
                         SkillsSection(),
                         ExperienceSection(),
                         ProjectsSection(),
                         ServicesSection(),
-                        HowIWorkSection(),
                         WhyHireMeSection(),
                         EducationSection(),
                         ContactSection(),

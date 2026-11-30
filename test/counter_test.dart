@@ -18,7 +18,7 @@ void main() {
     // into view the way a reader would before asserting on the count-up.
     await tester.drag(
       find.byType(Scrollable).first,
-      const Offset(0, -300),
+      const Offset(0, -600),
     );
 
     // Long enough to cover the reveal stagger plus the 1.4s count-up.

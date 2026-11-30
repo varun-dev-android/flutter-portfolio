@@ -99,13 +99,13 @@ void main() {
         (WidgetTester tester) async {
       await _pumpPortfolio(tester);
 
-      // Starts dark, so the toggle offers the light-mode icon.
-      expect(find.byIcon(Icons.light_mode_outlined), findsOneWidget);
+      // Starts light, so the toggle offers the dark-mode icon.
+      expect(find.byIcon(Icons.dark_mode_outlined), findsOneWidget);
 
-      await tester.tap(find.byIcon(Icons.light_mode_outlined));
+      await tester.tap(find.byIcon(Icons.dark_mode_outlined));
       await tester.pump(const Duration(milliseconds: 400));
 
-      expect(find.byIcon(Icons.dark_mode_outlined), findsOneWidget);
+      expect(find.byIcon(Icons.light_mode_outlined), findsOneWidget);
     });
   });
 

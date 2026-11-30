@@ -26,8 +26,8 @@ class HeroSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool compact = Responsive.isCompact(context);
     final double gutter = Responsive.gutter(context);
-    final double minHeight =
-        (MediaQuery.sizeOf(context).height - kNavBarHeight).clamp(560.0, 980.0);
+    final double minHeight = (MediaQuery.sizeOf(context).height - kNavBarHeight)
+        .clamp(560.0, 980.0);
 
     return Container(
       key: SectionScope.read(context).keyFor('home'),
@@ -43,8 +43,9 @@ class HeroSection extends StatelessWidget {
           ),
           child: Center(
             child: ConstrainedBox(
-              constraints:
-                  const BoxConstraints(maxWidth: Responsive.maxContentWidth),
+              constraints: const BoxConstraints(
+                maxWidth: Responsive.maxContentWidth,
+              ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
@@ -85,8 +86,9 @@ class _HeroCopy extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final CrossAxisAlignment align =
-        centered ? CrossAxisAlignment.center : CrossAxisAlignment.start;
+    final CrossAxisAlignment align = centered
+        ? CrossAxisAlignment.center
+        : CrossAxisAlignment.start;
     final TextAlign textAlign = centered ? TextAlign.center : TextAlign.start;
 
     final double nameSize = Responsive.value<double>(
@@ -100,6 +102,12 @@ class _HeroCopy extends StatelessWidget {
     return Column(
       crossAxisAlignment: align,
       children: <Widget>[
+        RevealOnScroll(
+          scaleFrom: 0.8,
+          offsetY: 0,
+          child: _HeroAvatar(size: centered ? 104 : 112),
+        ),
+        const SizedBox(height: 22),
         const RevealOnScroll(child: _AvailabilityBadge()),
         const SizedBox(height: 24),
         RevealOnScroll(
@@ -130,28 +138,195 @@ class _HeroCopy extends StatelessWidget {
         const SizedBox(height: 34),
         RevealOnScroll(
           delay: const Duration(milliseconds: 320),
-          child: Wrap(
-            spacing: 14,
-            runSpacing: 14,
-            alignment: centered ? WrapAlignment.center : WrapAlignment.start,
-            children: <Widget>[
-              PrimaryButton(
-                label: 'View My Projects',
-                icon: Icons.grid_view_rounded,
-                onPressed: () => SectionScope.read(context)
-                    .scrollTo('projects', navBarHeight: kNavBarHeight),
-              ),
-              const _DownloadResumeButton(),
-              GhostButton(
-                label: 'Contact Me',
-                icon: Icons.mail_outline_rounded,
-                onPressed: () => SectionScope.read(context)
-                    .scrollTo('contact', navBarHeight: kNavBarHeight),
-              ),
-            ],
-          ),
+          child: Responsive.isMobile(context)
+              ? const _MobileActions()
+              : Wrap(
+                  spacing: 14,
+                  runSpacing: 14,
+                  alignment: centered
+                      ? WrapAlignment.center
+                      : WrapAlignment.start,
+                  children: <Widget>[
+                    PrimaryButton(
+                      label: 'View My Projects',
+                      icon: Icons.grid_view_rounded,
+                      onPressed: () => SectionScope.read(
+                        context,
+                      ).scrollTo('projects', navBarHeight: kNavBarHeight),
+                    ),
+                    const _DownloadResumeButton(),
+                    GhostButton(
+                      label: 'Contact Me',
+                      icon: Icons.mail_outline_rounded,
+                      onPressed: () => SectionScope.read(
+                        context,
+                      ).scrollTo('contact', navBarHeight: kNavBarHeight),
+                    ),
+                  ],
+                ),
         ),
       ],
+    );
+  }
+}
+
+/// Phone layout for the calls to action: the primary action full width, the
+/// two secondary ones sharing a row, so the buttons do not fill the screen.
+class _MobileActions extends StatelessWidget {
+  const _MobileActions();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        PrimaryButton(
+          label: 'View My Projects',
+          icon: Icons.grid_view_rounded,
+          expand: true,
+          onPressed: () => SectionScope.read(
+            context,
+          ).scrollTo('projects', navBarHeight: kNavBarHeight),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: <Widget>[
+            const Expanded(child: _DownloadResumeButton(compact: true)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: GhostButton(
+                label: 'Contact',
+                icon: Icons.mail_outline_rounded,
+                expand: true,
+                onPressed: () => SectionScope.read(
+                  context,
+                ).scrollTo('contact', navBarHeight: kNavBarHeight),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Profile photo inside a slowly turning violet-to-rose ring, with a mint
+/// "available" dot.
+class _HeroAvatar extends StatefulWidget {
+  const _HeroAvatar({required this.size});
+
+  final double size;
+
+  @override
+  State<_HeroAvatar> createState() => _HeroAvatarState();
+}
+
+class _HeroAvatarState extends State<_HeroAvatar>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _spin = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 8),
+  )..repeat();
+
+  @override
+  void dispose() {
+    _spin.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final double size = widget.size;
+
+    return SizedBox(
+      width: size,
+      height: size,
+      child: Stack(
+        children: <Widget>[
+          // Soft glow behind the ring.
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                boxShadow: <BoxShadow>[
+                  BoxShadow(
+                    color: AppColors.brand.withValues(alpha: 0.35),
+                    blurRadius: 30,
+                    offset: const Offset(0, 10),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: RotationTransition(
+              turns: _spin,
+              child: const DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: SweepGradient(
+                    colors: <Color>[
+                      AppColors.brand,
+                      AppColors.brandAccent,
+                      AppColors.accentPeach,
+                      AppColors.accentMint,
+                      AppColors.brand,
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: Padding(
+              padding: const EdgeInsets.all(4),
+              child: Container(
+                padding: const EdgeInsets.all(3),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: theme.scaffoldBackgroundColor,
+                ),
+                child: ClipOval(
+                  child: Image.asset(
+                    PortfolioData.avatarAsset,
+                    fit: BoxFit.cover,
+                    cacheWidth: 320,
+                    errorBuilder: (_, _, _) => Container(
+                      color: AppColors.brand,
+                      alignment: Alignment.center,
+                      child: const Text(
+                        'AS',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 32,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            right: size * 0.06,
+            bottom: size * 0.06,
+            child: Container(
+              width: size * 0.2,
+              height: size * 0.2,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.accentMint,
+                border: Border.all(
+                  color: theme.scaffoldBackgroundColor,
+                  width: 3,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -240,15 +415,12 @@ class _GradientHeadlineState extends State<_GradientHeadline> {
     // Advances the rotating title every 2.6s. A cancellable Timer (rather
     // than a chained delayed future) means nothing is left pending once the
     // widget unmounts.
-    _rotation = Timer.periodic(
-      const Duration(milliseconds: 2600),
-      (_) {
-        if (!mounted) return;
-        setState(() {
-          _index = (_index + 1) % PortfolioData.heroRotatingTitles.length;
-        });
-      },
-    );
+    _rotation = Timer.periodic(const Duration(milliseconds: 2600), (_) {
+      if (!mounted) return;
+      setState(() {
+        _index = (_index + 1) % PortfolioData.heroRotatingTitles.length;
+      });
+    });
   }
 
   @override
@@ -278,9 +450,9 @@ class _GradientHeadlineState extends State<_GradientHeadline> {
           : CrossAxisAlignment.start,
       children: <Widget>[
         ShaderMask(
-          shaderCallback: (Rect bounds) =>
-              AppColors.headlineGradientFor(theme.brightness)
-                  .createShader(bounds),
+          shaderCallback: (Rect bounds) => AppColors.headlineGradientFor(
+            theme.brightness,
+          ).createShader(bounds),
           child: AnimatedSwitcher(
             duration: const Duration(milliseconds: 420),
             transitionBuilder: (Widget child, Animation<double> animation) {
@@ -318,7 +490,10 @@ class _GradientHeadlineState extends State<_GradientHeadline> {
 
 /// Résumé download button — reads the bundled PDF and hands it to the browser.
 class _DownloadResumeButton extends StatefulWidget {
-  const _DownloadResumeButton();
+  const _DownloadResumeButton({this.compact = false});
+
+  /// Shorter label and full width, for the phone button row.
+  final bool compact;
 
   @override
   State<_DownloadResumeButton> createState() => _DownloadResumeButtonState();
@@ -347,8 +522,11 @@ class _DownloadResumeButtonState extends State<_DownloadResumeButton> {
   @override
   Widget build(BuildContext context) {
     return GhostButton(
-      label: _busy ? 'Preparing…' : 'Download Resume',
+      label: _busy
+          ? 'Preparing…'
+          : (widget.compact ? 'Resume' : 'Download Resume'),
       icon: Icons.file_download_outlined,
+      expand: widget.compact,
       onPressed: _busy ? null : _download,
     );
   }

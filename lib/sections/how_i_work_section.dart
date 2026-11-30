@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../core/utils/responsive.dart';
 import '../data/models.dart';
@@ -8,8 +11,9 @@ import '../widgets/glass_card.dart';
 import '../widgets/section_shell.dart';
 import '../widgets/tag_chip.dart';
 
-/// How an engagement runs, from the first client call to post-launch support,
-/// plus the AI tools that speed up the build in between.
+/// The non-code half of the job, told with illustrations a recruiter can
+/// read at a glance: client meetings, leading the team, AI-assisted building
+/// and a happy launch. The AI toolkit closes the section.
 class HowIWorkSection extends StatelessWidget {
   const HowIWorkSection({super.key});
 
@@ -29,13 +33,13 @@ class HowIWorkSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           const SectionHeader(
-            eyebrow: 'How I work',
-            title: 'Clear communication, from first call to launch',
+            eyebrow: 'Beyond the code',
+            title: 'Client meetings, team leadership & AI-powered delivery',
             subtitle:
-                'I talk to clients directly: calls, meetings and demos. Nobody '
-                'has to wonder where their app stands.',
+                'I talk to clients directly, keep the team on track and use AI '
+                'to deliver faster. Every project ends with a happy launch.',
           ),
-          const SizedBox(height: 44),
+          const SizedBox(height: 40),
           ResponsiveWrapGrid(
             columns: columns,
             spacing: 18,
@@ -43,13 +47,16 @@ class HowIWorkSection extends StatelessWidget {
             children: <Widget>[
               for (int i = 0; i < steps.length; i++)
                 RevealOnScroll(
-                  delay: Duration(milliseconds: 70 * (i % columns)),
+                  delay: Duration(milliseconds: 90 * (i % columns)),
+                  scaleFrom: 0.92,
+                  offsetY: 34,
+                  duration: const Duration(milliseconds: 720),
                   child: _StepCard(step: steps[i], number: i + 1),
                 ),
             ],
           ),
           const SizedBox(height: 22),
-          const RevealOnScroll(child: _AiToolkit()),
+          const RevealOnScroll(scaleFrom: 0.96, child: _AiToolkit()),
         ],
       ),
     );
@@ -65,47 +72,142 @@ class _StepCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
+    final bool isDark = theme.brightness == Brightness.dark;
 
     return GlassCard(
-      padding: const EdgeInsets.all(22),
+      padding: EdgeInsets.zero,
+      borderRadius: 22,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  color: theme.colorScheme.primary.withValues(alpha: 0.14),
-                ),
-                child: Icon(
-                  step.icon,
-                  size: 20,
-                  color: theme.colorScheme.primary,
+          ClipRRect(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(21)),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: <Color>[
+                    step.tint.withValues(alpha: isDark ? 0.22 : 0.12),
+                    step.tint.withValues(alpha: isDark ? 0.06 : 0.03),
+                  ],
                 ),
               ),
-              const Spacer(),
-              Text(
-                number.toString().padLeft(2, '0'),
-                style: theme.textTheme.headlineMedium?.copyWith(
-                  fontSize: 26,
-                  color: theme.colorScheme.onSurfaceVariant
-                      .withValues(alpha: 0.35),
+              child: AspectRatio(
+                aspectRatio: 4 / 3,
+                child: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: FloatingIllustration(
+                    asset: step.illustration,
+                    semanticLabel: step.title,
+                    phase: number / 4,
+                  ),
                 ),
               ),
-            ],
+            ),
           ),
-          const SizedBox(height: 18),
-          Text(
-            step.title,
-            style: theme.textTheme.titleLarge?.copyWith(fontSize: 16.5),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Row(
+                  children: <Widget>[
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: step.tint.withValues(alpha: 0.13),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        'STEP ${number.toString().padLeft(2, '0')}',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: step.tint,
+                          fontSize: 11,
+                          letterSpacing: 1.2,
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
+                    Icon(step.icon, size: 20, color: step.tint),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  step.title,
+                  style: theme.textTheme.titleLarge?.copyWith(fontSize: 17.5),
+                ),
+                const SizedBox(height: 8),
+                Text(step.description, style: theme.textTheme.bodyMedium),
+              ],
+            ),
           ),
-          const SizedBox(height: 8),
-          Text(step.description, style: theme.textTheme.bodyMedium),
         ],
+      ),
+    );
+  }
+}
+
+/// An SVG scene that drifts up and down on a slow loop, so the illustrations
+/// feel alive without demanding attention.
+class FloatingIllustration extends StatefulWidget {
+  const FloatingIllustration({
+    super.key,
+    required this.asset,
+    this.semanticLabel,
+    this.phase = 0,
+    this.amplitude = 6,
+  });
+
+  final String asset;
+  final String? semanticLabel;
+
+  /// 0..1 offset into the loop, so neighbouring cards are out of step.
+  final double phase;
+
+  /// Peak travel in logical pixels.
+  final double amplitude;
+
+  @override
+  State<FloatingIllustration> createState() => _FloatingIllustrationState();
+}
+
+class _FloatingIllustrationState extends State<FloatingIllustration>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 3600),
+    value: widget.phase % 1,
+  )..repeat();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: _controller,
+        child: SvgPicture.asset(
+          widget.asset,
+          fit: BoxFit.contain,
+          semanticsLabel: widget.semanticLabel,
+        ),
+        builder: (BuildContext context, Widget? child) {
+          final double wave = math.sin(_controller.value * math.pi * 2);
+          return Transform.translate(
+            offset: Offset(0, wave * widget.amplitude),
+            child: child,
+          );
+        },
       ),
     );
   }

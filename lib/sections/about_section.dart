@@ -5,6 +5,7 @@ import '../data/portfolio_data.dart';
 import '../widgets/animated/reveal_on_scroll.dart';
 import '../widgets/glass_card.dart';
 import '../widgets/section_shell.dart';
+import '../widgets/show_more.dart';
 
 /// Narrative introduction plus a quick-facts panel recruiters can scan in
 /// a few seconds.
@@ -62,17 +63,24 @@ class _AboutNarrative extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        for (int i = 0; i < PortfolioData.aboutParagraphs.length; i++)
-          RevealOnScroll(
-            delay: Duration(milliseconds: 80 * i),
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 20),
-              child: Text(
-                PortfolioData.aboutParagraphs[i],
-                style: theme.textTheme.bodyLarge,
+        ShowMoreColumn(
+          visibleCount: Responsive.isMobile(context)
+              ? 2
+              : PortfolioData.aboutParagraphs.length,
+          children: <Widget>[
+            for (int i = 0; i < PortfolioData.aboutParagraphs.length; i++)
+              RevealOnScroll(
+                delay: Duration(milliseconds: 80 * i),
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 20),
+                  child: Text(
+                    PortfolioData.aboutParagraphs[i],
+                    style: theme.textTheme.bodyLarge,
+                  ),
+                ),
               ),
-            ),
-          ),
+          ],
+        ),
         const SizedBox(height: 6),
         RevealOnScroll(
           delay: const Duration(milliseconds: 260),
@@ -119,8 +127,10 @@ class _QuickFacts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final List<MapEntry<String, String>> facts =
-        PortfolioData.aboutFacts.entries.toList(growable: false);
+    final List<MapEntry<String, String>> facts = PortfolioData
+        .aboutFacts
+        .entries
+        .toList(growable: false);
 
     return RevealOnScroll(
       delay: const Duration(milliseconds: 140),

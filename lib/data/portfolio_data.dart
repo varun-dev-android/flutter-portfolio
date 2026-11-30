@@ -198,14 +198,14 @@ class PortfolioData {
         Skill(
           name: 'Flutter',
           icon: Icons.flutter_dash,
-          color: AppColors.flutterBlue,
+          color: AppColors.brand,
           note: 'Cross-platform iOS & Android from one codebase',
           isFeatured: true,
         ),
         Skill(
           name: 'Dart',
           icon: Icons.code_rounded,
-          color: AppColors.dartTeal,
+          color: AppColors.brandAccent,
           note: 'Production experience across every shipped app',
           isFeatured: true,
         ),
@@ -218,12 +218,12 @@ class PortfolioData {
         Skill(
           name: 'Provider',
           icon: Icons.account_tree_outlined,
-          color: Color(0xFF3B82F6),
+          color: Color(0xFFA855F7),
         ),
         Skill(
           name: 'Riverpod',
           icon: Icons.water_drop_outlined,
-          color: Color(0xFF06B6D4),
+          color: Color(0xFF14B8A6),
         ),
       ],
     ),
@@ -295,7 +295,7 @@ class PortfolioData {
         Skill(
           name: 'Client Communication',
           icon: Icons.forum_outlined,
-          color: Color(0xFF0EA5E9),
+          color: Color(0xFFEC4899),
           note: 'Clear updates in plain language',
         ),
         Skill(
@@ -768,7 +768,7 @@ class PortfolioData {
           tagline: 'Security Workforce Management App',
           metric: 'Live on Play Store',
           icon: Icons.badge_outlined,
-          accent: const Color(0xFF2563EB),
+          accent: const Color(0xFF6D28D9),
           links: <ProjectLink>[_playLink('Chokidaar HRM')],
           showcaseStyle: ShowcaseStyle.poster,
           screenshots: const <String>[
@@ -967,32 +967,42 @@ class PortfolioData {
 
   static const List<ProcessStep> processSteps = <ProcessStep>[
     ProcessStep(
-      title: 'Discovery call',
-      icon: Icons.call_outlined,
+      title: 'Client meetings',
+      icon: Icons.groups_2_outlined,
+      illustration: 'assets/illustrations/client-meeting.svg',
+      tint: Color(0xFFEC4899),
       description:
-          'I meet the client to understand the business, the users and what '
-          'success looks like, then ask the questions that save rework later.',
+          'I run discovery calls and regular client meetings myself: the '
+          'right questions up front, answers in plain language and written '
+          'next steps after every call.',
     ),
     ProcessStep(
-      title: 'Scope & plan',
-      icon: Icons.assignment_outlined,
+      title: 'Plan & lead the team',
+      icon: Icons.view_kanban_outlined,
+      illustration: 'assets/illustrations/team-lead.svg',
+      tint: Color(0xFF8B5CF6),
       description:
-          'Screens, features and milestones in writing, with honest '
-          'timelines, so both sides agree on what is being built.',
+          'I break the scope into a sprint board, coordinate design, backend '
+          'and QA, and keep everyone moving toward one clear deadline.',
     ),
     ProcessStep(
-      title: 'Build & demo',
-      icon: Icons.phone_android_rounded,
+      title: 'Build smarter with AI',
+      icon: Icons.auto_awesome_outlined,
+      illustration: 'assets/illustrations/ai-workflow.svg',
+      tint: Color(0xFFF97316),
       description:
-          'Regular progress meetings and test builds on the client\'s own '
-          'phone. Feedback becomes tasks the same day.',
+          'Claude AI, ChatGPT, Copilot and Cursor speed up building, '
+          'debugging and reviews. I still review every line before it ships.',
     ),
     ProcessStep(
-      title: 'Launch & support',
+      title: 'Launch & happy clients',
       icon: Icons.rocket_launch_outlined,
+      illustration: 'assets/illustrations/happy-launch.svg',
+      tint: Color(0xFF10B981),
       description:
           'Play Store release, monitoring and quick fixes after launch. '
-          'Clients always know who to message.',
+          'Clients see the result on their own phone, and they are happy '
+          'with it.',
     ),
   ];
 

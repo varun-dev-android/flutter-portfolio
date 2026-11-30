@@ -79,8 +79,8 @@ class _AuroraPainter extends CustomPainter {
         size.height * (0.14 + 0.06 * math.cos(t * tau)),
       ),
       radius: size.shortestSide * 0.55,
-      color: AppColors.flutterBlue,
-      opacity: isDark ? 0.20 : 0.13,
+      color: AppColors.brand,
+      opacity: isDark ? 0.20 : 0.22,
     );
 
     _blob(
@@ -91,8 +91,8 @@ class _AuroraPainter extends CustomPainter {
         size.height * (0.30 + 0.09 * math.sin(t * tau + 1.2)),
       ),
       radius: size.shortestSide * 0.48,
-      color: AppColors.dartTeal,
-      opacity: isDark ? 0.16 : 0.10,
+      color: AppColors.brandAccent,
+      opacity: isDark ? 0.16 : 0.18,
     );
 
     _blob(
@@ -104,7 +104,20 @@ class _AuroraPainter extends CustomPainter {
       ),
       radius: size.shortestSide * 0.52,
       color: AppColors.accentMint,
-      opacity: isDark ? 0.12 : 0.09,
+      opacity: isDark ? 0.12 : 0.17,
+    );
+
+    // Warm peach drifting through the middle of the page.
+    _blob(
+      canvas,
+      size,
+      center: Offset(
+        size.width * (0.30 + 0.12 * math.cos(t * tau + 3.6)),
+        size.height * (0.55 + 0.08 * math.sin(t * tau + 3.6)),
+      ),
+      radius: size.shortestSide * 0.42,
+      color: AppColors.accentPeach,
+      opacity: isDark ? 0.08 : 0.11,
     );
   }
 

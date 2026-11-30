@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 /// Kept deliberately dependency-free: a [ValueNotifier] is all a two-state
 /// toggle needs, so no state-management package is pulled in for it.
 class ThemeController extends ValueNotifier<ThemeMode> {
-  ThemeController([super.initial = ThemeMode.dark]);
+  ThemeController([super.initial = ThemeMode.light]);
 
   bool get isDark => value == ThemeMode.dark;
 

@@ -44,7 +44,7 @@ class PrimaryButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(14),
             boxShadow: <BoxShadow>[
               BoxShadow(
-                color: AppColors.flutterBlue
+                color: AppColors.brand
                     .withValues(alpha: hovered ? 0.44 : 0.26),
                 blurRadius: hovered ? 26 : 16,
                 offset: Offset(0, hovered ? 10 : 6),

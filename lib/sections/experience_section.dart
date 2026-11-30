@@ -4,6 +4,7 @@ import '../core/utils/launcher.dart';
 import '../core/utils/responsive.dart';
 import '../data/models.dart';
 import '../data/portfolio_data.dart';
+import '../widgets/show_more.dart';
 import '../widgets/animated/hover_builder.dart';
 import '../widgets/animated/reveal_on_scroll.dart';
 import '../widgets/glass_card.dart';
@@ -81,8 +82,9 @@ class _TimelineEntry extends StatelessWidget {
                       ),
                       boxShadow: <BoxShadow>[
                         BoxShadow(
-                          color: theme.colorScheme.primary
-                              .withValues(alpha: 0.45),
+                          color: theme.colorScheme.primary.withValues(
+                            alpha: 0.45,
+                          ),
                           blurRadius: 12,
                         ),
                       ],
@@ -93,8 +95,7 @@ class _TimelineEntry extends StatelessWidget {
                       child: Container(
                         width: 2,
                         margin: const EdgeInsets.symmetric(vertical: 6),
-                        color:
-                            theme.colorScheme.outline.withValues(alpha: 0.8),
+                        color: theme.colorScheme.outline.withValues(alpha: 0.8),
                       ),
                     ),
                 ],
@@ -116,8 +117,9 @@ class _TimelineEntry extends StatelessWidget {
                         children: <Widget>[
                           Text(
                             item.role,
-                            style: theme.textTheme.headlineSmall
-                                ?.copyWith(fontSize: compact ? 19 : 22),
+                            style: theme.textTheme.headlineSmall?.copyWith(
+                              fontSize: compact ? 19 : 22,
+                            ),
                           ),
                           if (item.isCurrent)
                             const TagChip(
@@ -151,30 +153,38 @@ class _TimelineEntry extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 20),
-                      for (final String highlight in item.highlights)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Padding(
-                                padding: const EdgeInsets.only(top: 7),
-                                child: Icon(
-                                  Icons.check_circle_outline_rounded,
-                                  size: 15,
-                                  color: theme.colorScheme.primary,
-                                ),
+                      ShowMoreColumn(
+                        visibleCount: Responsive.isMobile(context)
+                            ? 4
+                            : item.highlights.length,
+                        moreLabel: 'Show all highlights',
+                        children: <Widget>[
+                          for (final String highlight in item.highlights)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 7),
+                                    child: Icon(
+                                      Icons.check_circle_outline_rounded,
+                                      size: 15,
+                                      color: theme.colorScheme.primary,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 11),
+                                  Expanded(
+                                    child: Text(
+                                      highlight,
+                                      style: theme.textTheme.bodyMedium,
+                                    ),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(width: 11),
-                              Expanded(
-                                child: Text(
-                                  highlight,
-                                  style: theme.textTheme.bodyMedium,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                            ),
+                        ],
+                      ),
                     ],
                   ),
                 ),
@@ -228,8 +238,9 @@ class _MetaLine extends StatelessWidget {
                   fontSize: 13,
                   fontWeight: emphasise ? FontWeight.w600 : FontWeight.w400,
                   color: color,
-                  decoration:
-                      linked && hovered ? TextDecoration.underline : null,
+                  decoration: linked && hovered
+                      ? TextDecoration.underline
+                      : null,
                   decorationColor: color,
                 ),
               ),

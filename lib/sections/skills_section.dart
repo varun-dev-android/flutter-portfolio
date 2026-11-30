@@ -61,12 +61,17 @@ class SkillsSection extends StatelessWidget {
                 'grouped by the job they do.',
           ),
           const SizedBox(height: 40),
-          BentoGrid(
-            columns: columns,
-            cellHeight: cellHeight,
-            spacing: 14,
-            items: _buildItems(entries, columns, featuredIsTall),
-          ),
+          // On phones thirty tiles in two columns run to several screens, so
+          // the same skills collapse into one compact card per category.
+          if (Responsive.isMobile(context))
+            const _CompactSkills()
+          else
+            BentoGrid(
+              columns: columns,
+              cellHeight: cellHeight,
+              spacing: 14,
+              items: _buildItems(entries, columns, featuredIsTall),
+            ),
         ],
       ),
     );
@@ -446,6 +451,70 @@ class _CoreBadge extends StatelessWidget {
               color: color,
             ),
       ),
+    );
+  }
+}
+
+/// Phone layout: one card per category with its skills as chips.
+class _CompactSkills extends StatelessWidget {
+  const _CompactSkills();
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final List<SkillGroup> groups = PortfolioData.skillGroups;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        for (int i = 0; i < groups.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: RevealOnScroll(
+              offsetX: i.isEven ? -24 : 24,
+              offsetY: 0,
+              child: GlassCard(
+                interactive: false,
+                padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      groups[i].title.toUpperCase(),
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: theme.colorScheme.primary,
+                        letterSpacing: 1.3,
+                        fontSize: 11.5,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: <Widget>[
+                        for (final Skill skill in groups[i].skills)
+                          TagChip(
+                            label: skill.name,
+                            icon: skill.icon,
+                            color: skill.color,
+                            filled: true,
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: <Widget>[
+            for (final String extra in PortfolioData.additionalSkills)
+              TagChip(label: extra, dense: true),
+          ],
+        ),
+      ],
     );
   }
 }
