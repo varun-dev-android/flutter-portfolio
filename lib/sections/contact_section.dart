@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
+import '../widgets/brand_avatar.dart';
+import '../widgets/animated/scroll_linked.dart';
+import '../core/constants/app_colors.dart';
 import '../core/utils/launcher.dart';
 import '../core/utils/responsive.dart';
 import '../data/models.dart';
@@ -26,6 +30,7 @@ class ContactSection extends StatelessWidget {
           const SectionHeader(
             eyebrow: 'Contact',
             title: "Let's build something",
+            accent: 'something',
             subtitle: PortfolioData.contactPitch,
           ),
           const SizedBox(height: 44),
@@ -53,71 +58,188 @@ class ContactSection extends StatelessWidget {
   }
 }
 
+/// Coral "Let's talk" panel: photo, availability, every way to reach me as
+/// white glass rows, and the usual response time.
 class _ContactDetails extends StatelessWidget {
   const _ContactDetails();
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-
     // Social rows whose URL has not been filled in are dropped rather than
     // shown as dead links.
     final List<ContactChannel> channels = PortfolioData.contactChannels
-        .where((ContactChannel c) =>
-            c.isTappable || c.label == 'Location')
+        .where((ContactChannel c) => c.isTappable || c.label == 'Location')
         .toList(growable: false);
+    final bool mobile = Responsive.isMobile(context);
 
     return RevealOnScroll(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          for (int i = 0; i < channels.length; i++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 14),
-              child: _ChannelTile(channel: channels[i]),
-            ),
-          const SizedBox(height: 10),
-          Container(
-            padding: const EdgeInsets.all(20),
+      offsetX: mobile ? 0 : -40,
+      offsetY: mobile ? 28 : 0,
+      child: ScrollLinked(
+        builder: (BuildContext context, double t, Widget? child) {
+          final double swing = t.clamp(-1.0, 1.0);
+          return DecoratedBox(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: theme.colorScheme.primary.withValues(alpha: 0.08),
-              border: Border.all(
-                color: theme.colorScheme.primary.withValues(alpha: 0.22),
+              borderRadius: BorderRadius.circular(28),
+              gradient: LinearGradient(
+                begin: Alignment(-1 + swing * 0.8, -1),
+                end: Alignment(1 - swing * 0.8, 1),
+                colors: const <Color>[
+                  AppColors.brand,
+                  Color(0xFFF4573D),
+                  AppColors.brandAccent,
+                ],
               ),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Icon(
-                  Icons.schedule_rounded,
-                  size: 18,
-                  color: theme.colorScheme.primary,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        'Response time',
-                        style: theme.textTheme.titleMedium
-                            ?.copyWith(fontSize: 14.5),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'I usually reply to emails within 24 hours on working '
-                        'days.',
-                        style: theme.textTheme.bodySmall
-                            ?.copyWith(fontSize: 13),
-                      ),
-                    ],
-                  ),
+              boxShadow: <BoxShadow>[
+                BoxShadow(
+                  color: AppColors.brand.withValues(alpha: 0.3),
+                  blurRadius: 40,
+                  offset: const Offset(0, 18),
                 ),
               ],
             ),
+            child: child,
+          );
+        },
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(28),
+          child: Stack(
+            children: <Widget>[
+              Positioned(
+                right: -60,
+                top: -60,
+                width: 220,
+                height: 220,
+                child: IgnorePointer(
+                  child: SvgPicture.asset(
+                    'assets/decor/rings.svg',
+                    colorFilter: ColorFilter.mode(
+                      Colors.white.withValues(alpha: 0.18),
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.all(mobile ? 22 : 30),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        const BrandAvatar(size: 54),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              const Text(
+                                PortfolioData.name,
+                                style: TextStyle(
+                                  fontFamily: 'Sora',
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 18,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              Row(
+                                children: <Widget>[
+                                  Container(
+                                    width: 8,
+                                    height: 8,
+                                    decoration: const BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: AppColors.accentMint,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Flexible(
+                                    child: Text(
+                                      'Available for new work',
+                                      style: TextStyle(
+                                        fontFamily: 'Inter',
+                                        fontSize: 12.5,
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.white.withValues(alpha: 0.9),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 22),
+                    Text.rich(
+                      TextSpan(
+                        children: <InlineSpan>[
+                          const TextSpan(text: "Let's "),
+                          TextSpan(
+                            text: 'talk',
+                            style: TextStyle(
+                              fontFamily: 'InstrumentSerif',
+                              fontStyle: FontStyle.italic,
+                              fontWeight: FontWeight.w400,
+                              fontSize: mobile ? 40 : 48,
+                              color: const Color(0xFFFFF1E6),
+                            ),
+                          ),
+                        ],
+                      ),
+                      style: TextStyle(
+                        fontFamily: 'Sora',
+                        fontWeight: FontWeight.w700,
+                        fontSize: mobile ? 34 : 40,
+                        height: 1.1,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Pick whatever is easiest for you. I am happy to jump '
+                      'on a call.',
+                      style: TextStyle(
+                        fontFamily: 'Inter',
+                        fontSize: 14.5,
+                        height: 1.55,
+                        color: Colors.white.withValues(alpha: 0.9),
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    for (int i = 0; i < channels.length; i++)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: _ChannelTile(channel: channels[i]),
+                      ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: <Widget>[
+                        Icon(
+                          Icons.schedule_rounded,
+                          size: 16,
+                          color: Colors.white.withValues(alpha: 0.85),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'I usually reply within 24 hours on working days.',
+                            style: TextStyle(
+                              fontFamily: 'Inter',
+                              fontSize: 12.5,
+                              color: Colors.white.withValues(alpha: 0.85),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -130,52 +252,55 @@ class _ChannelTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-
     return HoverBuilder(
       enabled: channel.isTappable,
       onTap: channel.isTappable
           ? () => Launcher.open(context, channel.url)
           : null,
       builder: (BuildContext context, bool hovered) {
-        return GlassCard(
-          interactive: false,
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-          borderRadius: 14,
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: hovered ? 0.26 : 0.14),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: hovered ? 0.7 : 0.3),
+            ),
+          ),
           child: Row(
             children: <Widget>[
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(11),
-                  color: theme.colorScheme.primary
-                      .withValues(alpha: hovered ? 0.22 : 0.12),
+              Container(
+                width: 38,
+                height: 38,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white,
                 ),
-                child: Icon(
-                  channel.icon,
-                  size: 19,
-                  color: theme.colorScheme.primary,
-                ),
+                child: Icon(channel.icon, size: 18, color: AppColors.brand),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
                       channel.label,
-                      style: theme.textTheme.bodySmall?.copyWith(fontSize: 11.5),
+                      style: TextStyle(
+                        fontFamily: 'Inter',
+                        fontSize: 11.5,
+                        color: Colors.white.withValues(alpha: 0.8),
+                      ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 1),
                     Text(
                       channel.value,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontSize: 14,
-                        color: hovered
-                            ? theme.colorScheme.primary
-                            : theme.colorScheme.onSurface,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontFamily: 'Inter',
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
                       ),
                     ),
                   ],
@@ -184,13 +309,11 @@ class _ChannelTile extends StatelessWidget {
               if (channel.isTappable)
                 AnimatedSlide(
                   duration: const Duration(milliseconds: 220),
-                  offset: Offset(hovered ? 0.2 : 0, 0),
-                  child: Icon(
+                  offset: Offset(hovered ? 0.25 : 0, 0),
+                  child: const Icon(
                     Icons.arrow_outward_rounded,
-                    size: 16,
-                    color: hovered
-                        ? theme.colorScheme.primary
-                        : theme.colorScheme.onSurfaceVariant,
+                    size: 17,
+                    color: Colors.white,
                   ),
                 ),
             ],

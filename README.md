@@ -43,7 +43,6 @@ lib/
 │   ├── animated/                   # viewport trigger, reveal, counter, hover
 │   ├── background/aurora_background.dart
 │   ├── glass_card.dart  buttons.dart  tag_chip.dart
-│   ├── bento_grid.dart             # packing layout behind the skills grid
 │   ├── live_phone/                 # interactive Flutter app in a phone (hero)
 │   └── section_shell.dart          # section wrapper, header, responsive grid
 ├── navigation/                     # top nav bar + mobile drawer
