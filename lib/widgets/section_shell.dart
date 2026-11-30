@@ -66,6 +66,7 @@ class SectionHeader extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.alignment = CrossAxisAlignment.start,
+    this.accent,
   });
 
   /// Small uppercase label above the title.
@@ -74,6 +75,10 @@ class SectionHeader extends StatelessWidget {
   final String title;
   final String? subtitle;
   final CrossAxisAlignment alignment;
+
+  /// A phrase inside [title] set in an italic serif and the brand colour,
+  /// for an editorial accent ("Hire the developer who has *already shipped*").
+  final String? accent;
 
   @override
   Widget build(BuildContext context) {
@@ -115,10 +120,11 @@ class SectionHeader extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          Text(
-            title,
+          _AccentTitle(
+            title: title,
+            accent: accent,
             textAlign: centered ? TextAlign.center : TextAlign.start,
-            style: theme.textTheme.displaySmall?.copyWith(fontSize: titleSize),
+            style: theme.textTheme.displaySmall!.copyWith(fontSize: titleSize),
           ),
           if (subtitle != null) ...<Widget>[
             const SizedBox(height: 14),
@@ -133,6 +139,48 @@ class SectionHeader extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// A title with an optional phrase set in Instrument Serif italic.
+class _AccentTitle extends StatelessWidget {
+  const _AccentTitle({
+    required this.title,
+    required this.accent,
+    required this.textAlign,
+    required this.style,
+  });
+
+  final String title;
+  final String? accent;
+  final TextAlign textAlign;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final int at = accent == null ? -1 : title.indexOf(accent!);
+    if (at < 0) return Text(title, textAlign: textAlign, style: style);
+
+    final TextStyle serif = style.copyWith(
+      fontFamily: 'InstrumentSerif',
+      fontStyle: FontStyle.italic,
+      fontWeight: FontWeight.w400,
+      fontSize: (style.fontSize ?? 36) * 1.14,
+      letterSpacing: 0,
+      color: Theme.of(context).colorScheme.primary,
+    );
+
+    return Text.rich(
+      TextSpan(
+        style: style,
+        children: <InlineSpan>[
+          TextSpan(text: title.substring(0, at)),
+          TextSpan(text: accent, style: serif),
+          TextSpan(text: title.substring(at + accent!.length)),
+        ],
+      ),
+      textAlign: textAlign,
     );
   }
 }

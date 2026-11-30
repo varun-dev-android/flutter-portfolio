@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 /// Compact pill used for technology tags, badges and metadata.
 class TagChip extends StatelessWidget {
@@ -6,6 +7,7 @@ class TagChip extends StatelessWidget {
     super.key,
     required this.label,
     this.icon,
+    this.logo,
     this.color,
     this.dense = false,
     this.filled = false,
@@ -13,6 +15,9 @@ class TagChip extends StatelessWidget {
 
   final String label;
   final IconData? icon;
+
+  /// SVG brand logo, drawn in place of [icon] when set.
+  final String? logo;
 
   /// Accent colour; falls back to the theme primary.
   final Color? color;
@@ -46,7 +51,15 @@ class TagChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          if (icon != null) ...<Widget>[
+          if (logo != null) ...<Widget>[
+            SvgPicture.asset(
+              logo!,
+              width: dense ? 12 : 14,
+              height: dense ? 12 : 14,
+              colorFilter: ColorFilter.mode(accent, BlendMode.srcIn),
+            ),
+            SizedBox(width: dense ? 5 : 7),
+          ] else if (icon != null) ...<Widget>[
             Icon(icon, size: dense ? 12 : 14, color: accent),
             SizedBox(width: dense ? 5 : 7),
           ],

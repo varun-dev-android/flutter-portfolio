@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../core/constants/app_colors.dart';
+import '../core/theme/app_theme.dart';
 import '../core/utils/responsive.dart';
 import '../data/models.dart';
 import '../data/portfolio_data.dart';
@@ -21,33 +23,40 @@ class WhyHireMeSection extends StatelessWidget {
       desktop: 3,
     );
 
-    return SectionShell(
-      id: 'why-hire-me',
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: <Widget>[
-          const SectionHeader(
-            eyebrow: 'Why hire me',
-            title: 'Hire the developer who has already shipped',
-            alignment: CrossAxisAlignment.center,
-            subtitle:
-                'Six reasons backed by shipped apps, live users and measured '
-                'results — not adjectives.',
-          ),
-          const SizedBox(height: 44),
-          ResponsiveWrapGrid(
-            columns: columns,
-            spacing: 22,
-            runSpacing: 22,
-            children: <Widget>[
-              for (int i = 0; i < PortfolioData.valueProps.length; i++)
-                RevealOnScroll(
-                  delay: Duration(milliseconds: 60 * (i % columns)),
-                  child: _ValueCard(prop: PortfolioData.valueProps[i]),
-                ),
-            ],
-          ),
-        ],
+    // An espresso band in the middle of the light page: the dark theme
+    // supplies matching card and text colours for everything inside it.
+    return Theme(
+      data: AppTheme.dark(),
+      child: SectionShell(
+        id: 'why-hire-me',
+        background: AppColors.espresso,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: <Widget>[
+            const SectionHeader(
+              eyebrow: 'Why hire me',
+              title: 'Hire the developer who has already shipped',
+              accent: 'already shipped',
+              alignment: CrossAxisAlignment.center,
+              subtitle:
+                  'Six reasons backed by shipped apps, live users and measured '
+                  'results — not adjectives.',
+            ),
+            const SizedBox(height: 44),
+            ResponsiveWrapGrid(
+              columns: columns,
+              spacing: 22,
+              runSpacing: 22,
+              children: <Widget>[
+                for (int i = 0; i < PortfolioData.valueProps.length; i++)
+                  RevealOnScroll(
+                    delay: Duration(milliseconds: 60 * (i % columns)),
+                    child: _ValueCard(prop: PortfolioData.valueProps[i]),
+                  ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

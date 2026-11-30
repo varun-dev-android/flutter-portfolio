@@ -8,10 +8,15 @@ class Skill {
     required this.color,
     this.note,
     this.isFeatured = false,
+    this.logo,
   });
 
   final String name;
   final IconData icon;
+
+  /// Brand logo in `assets/logos/` (Simple Icons, CC0). Drawn tinted with
+  /// [color]; [icon] is the fallback for skills without a logo.
+  final String? logo;
 
   /// Featured skills get an enlarged tile in the bento grid. Reserved for the
   /// two the whole portfolio rests on.
@@ -148,12 +153,16 @@ class ServiceItem {
     required this.description,
     required this.icon,
     required this.deliverables,
+    this.illustration,
   });
 
   final String title;
   final String description;
   final IconData icon;
   final List<String> deliverables;
+
+  /// SVG scene in `assets/illustrations/` shown at the top of the card.
+  final String? illustration;
 }
 
 /// A reason-to-hire card.

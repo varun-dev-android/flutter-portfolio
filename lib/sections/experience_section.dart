@@ -25,6 +25,7 @@ class ExperienceSection extends StatelessWidget {
           const SectionHeader(
             eyebrow: 'Experience',
             title: 'Where I have been building',
+            accent: 'building',
             subtitle:
                 'Production Flutter work across astrology platforms and '
                 'e-commerce app builders.',

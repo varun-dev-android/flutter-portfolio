@@ -12,10 +12,22 @@ import '../tag_chip.dart';
 /// disabled and the ribbon's scroll notifications are swallowed, so it never
 /// interferes with the page's own scrolling or scrollbar.
 class SkillMarquee extends StatefulWidget {
-  const SkillMarquee({super.key, this.speed = 38});
+  const SkillMarquee({
+    super.key,
+    this.speed = 38,
+    this.reverse = false,
+    this.offset = 0,
+  });
 
   /// Logical pixels per second.
   final double speed;
+
+  /// Drifts the other way, for a second row moving against the first.
+  final bool reverse;
+
+  /// Starts this many skills into the list, so stacked rows do not repeat
+  /// the same chips one above the other.
+  final int offset;
 
   @override
   State<SkillMarquee> createState() => _SkillMarqueeState();
@@ -71,14 +83,16 @@ class _SkillMarqueeState extends State<SkillMarquee>
           child: ListView.builder(
             controller: _controller,
             scrollDirection: Axis.horizontal,
+            reverse: widget.reverse,
             physics: const NeverScrollableScrollPhysics(),
             itemBuilder: (BuildContext context, int i) {
-              final Skill skill = _skills[i % _skills.length];
+              final Skill skill = _skills[(i + widget.offset) % _skills.length];
               return Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                 child: TagChip(
                   label: skill.name,
                   icon: skill.icon,
+                  logo: skill.logo,
                   color: skill.color,
                   filled: true,
                 ),

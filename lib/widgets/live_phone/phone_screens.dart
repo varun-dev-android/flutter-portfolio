@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/services/resume_service.dart';
@@ -397,11 +398,17 @@ class _Avatar extends StatelessWidget {
 }
 
 class _Pill extends StatelessWidget {
-  const _Pill({required this.label, required this.color, this.icon});
+  const _Pill({
+    required this.label,
+    required this.color,
+    this.icon,
+    this.logo,
+  });
 
   final String label;
   final Color color;
   final IconData? icon;
+  final String? logo;
 
   @override
   Widget build(BuildContext context) {
@@ -414,7 +421,15 @@ class _Pill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          if (icon != null) ...<Widget>[
+          if (logo != null) ...<Widget>[
+            SvgPicture.asset(
+              logo!,
+              width: 11,
+              height: 11,
+              colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+            ),
+            const SizedBox(width: 4),
+          ] else if (icon != null) ...<Widget>[
             Icon(icon, size: 11, color: color),
             const SizedBox(width: 4),
           ],
@@ -741,7 +756,12 @@ class _HomeScreen extends StatelessWidget {
                   runSpacing: 6,
                   children: <Widget>[
                     for (final Skill s in PortfolioData.heroSkillChips)
-                      _Pill(label: s.name, color: s.color, icon: s.icon),
+                      _Pill(
+                        label: s.name,
+                        color: s.color,
+                        icon: s.icon,
+                        logo: s.logo,
+                      ),
                   ],
                 ),
               ],

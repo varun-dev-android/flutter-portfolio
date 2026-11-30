@@ -71,6 +71,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
           const SectionHeader(
             eyebrow: 'Projects',
             title: 'Apps I have designed, built and shipped',
+            accent: 'shipped',
             subtitle:
                 'Live on the Google Play Store, the Shopify App Store and the '
                 'WordPress plugin directory — astrology consultation '
@@ -444,7 +445,7 @@ class _LinkButton extends StatelessWidget {
   }
 }
 
-/// "18+ Projects Completed" banner closing the section.
+/// "20+ Projects Completed" banner closing the section.
 class _ProjectsTally extends StatelessWidget {
   const _ProjectsTally();
 
@@ -461,7 +462,7 @@ class _ProjectsTally extends StatelessWidget {
               AppColors.headlineGradientFor(theme.brightness)
                   .createShader(bounds),
           child: AnimatedCounter(
-            value: 18,
+            value: 20,
             suffix: '+',
             style: theme.textTheme.displayMedium?.copyWith(
               fontSize: compact ? 46 : 62,
@@ -507,7 +508,7 @@ class _ProjectsTally extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          'Across client work and internal products I have delivered 18+ '
+          'Across client work and internal products I have delivered 20+ '
           'projects — from full consumer apps to focused integrations and '
           'feature builds.',
           textAlign: compact ? TextAlign.center : TextAlign.start,

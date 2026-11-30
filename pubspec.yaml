@@ -27,6 +27,7 @@ flutter:
   assets:
     - assets/images/
     - assets/illustrations/
+    - assets/logos/
     - assets/resume/
 
   fonts:
@@ -40,6 +41,10 @@ flutter:
           weight: 600
         - asset: assets/fonts/Inter-700.ttf
           weight: 700
+    - family: InstrumentSerif
+      fonts:
+        - asset: assets/fonts/InstrumentSerif-Italic.ttf
+          style: italic
     - family: Sora
       fonts:
         - asset: assets/fonts/Sora-600.ttf

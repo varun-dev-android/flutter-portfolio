@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/animated/reveal_on_scroll.dart';
 import '../core/constants/app_colors.dart';
 import '../core/utils/launcher.dart';
 import '../core/utils/responsive.dart';
@@ -26,8 +27,8 @@ class FooterSection extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         color: theme.brightness == Brightness.dark
-            ? const Color(0xFF05080F)
-            : const Color(0xFF0B1B2B),
+            ? const Color(0xFF0F0709)
+            : AppColors.espresso,
         border: Border(top: BorderSide(color: theme.colorScheme.outline)),
       ),
       padding: EdgeInsets.fromLTRB(gutter, 56, gutter, 28),
@@ -57,11 +58,54 @@ class FooterSection extends StatelessWidget {
                     Expanded(flex: 4, child: _FooterContact()),
                   ],
                 ),
-              const SizedBox(height: 40),
+              const SizedBox(height: 36),
+              const _GiantName(),
+              const SizedBox(height: 18),
               Divider(color: Colors.white.withValues(alpha: 0.12)),
               const SizedBox(height: 20),
               _FooterBottomBar(compact: compact),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The name set huge and faded across the footer, as a signature.
+class _GiantName extends StatelessWidget {
+  const _GiantName();
+
+  @override
+  Widget build(BuildContext context) {
+    return RevealOnScroll(
+      offsetY: 40,
+      child: SizedBox(
+        width: double.infinity,
+        child: FittedBox(
+          fit: BoxFit.fitWidth,
+          child: ShaderMask(
+            blendMode: BlendMode.srcIn,
+            shaderCallback: (Rect bounds) => LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: <Color>[
+                Colors.white.withValues(alpha: 0.22),
+                Colors.white.withValues(alpha: 0.03),
+              ],
+            ).createShader(bounds),
+            child: Text(
+              PortfolioData.name.toUpperCase(),
+              maxLines: 1,
+              style: const TextStyle(
+                fontFamily: 'Sora',
+                fontWeight: FontWeight.w700,
+                fontSize: 120,
+                height: 1,
+                letterSpacing: -4,
+                color: Colors.white,
+              ),
+            ),
           ),
         ),
       ),

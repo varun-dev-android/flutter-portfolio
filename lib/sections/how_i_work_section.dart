@@ -35,6 +35,7 @@ class HowIWorkSection extends StatelessWidget {
           const SectionHeader(
             eyebrow: 'Beyond the code',
             title: 'Client meetings, team leadership & AI-powered delivery',
+            accent: 'AI-powered delivery',
             subtitle:
                 'I talk to clients directly, keep the team on track and use AI '
                 'to deliver faster. Every project ends with a happy launch.',
@@ -258,6 +259,7 @@ class _AiToolkit extends StatelessWidget {
           TagChip(
             label: tool.name,
             icon: tool.icon,
+            logo: tool.logo,
             color: tool.color,
             filled: true,
           ),

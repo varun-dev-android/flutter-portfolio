@@ -589,6 +589,7 @@ class _HeroVisual extends StatelessWidget {
                 TagChip(
                   label: skill.name,
                   icon: skill.icon,
+                  logo: skill.logo,
                   color: skill.color,
                   filled: true,
                 ),

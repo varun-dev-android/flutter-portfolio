@@ -8,6 +8,7 @@ import '../navigation/mobile_nav_drawer.dart';
 import '../navigation/top_nav_bar.dart';
 import '../sections/about_section.dart';
 import '../sections/contact_section.dart';
+import '../sections/cta_band_section.dart';
 import '../sections/education_section.dart';
 import '../sections/experience_section.dart';
 import '../sections/footer_section.dart';
@@ -18,7 +19,6 @@ import '../sections/services_section.dart';
 import '../sections/skills_section.dart';
 import '../sections/why_hire_me_section.dart';
 import '../widgets/animated/hover_builder.dart';
-import '../widgets/animated/skill_marquee.dart';
 import '../widgets/background/aurora_background.dart';
 
 /// The single page. Every section is stacked in one scroll view and reached
@@ -85,7 +85,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: const Column(
                       children: <Widget>[
                         HeroSection(),
-                        SkillMarquee(),
                         AboutSection(),
                         HowIWorkSection(),
                         SkillsSection(),
@@ -94,6 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ServicesSection(),
                         WhyHireMeSection(),
                         EducationSection(),
+                        CtaBandSection(),
                         ContactSection(),
                         FooterSection(),
                       ],

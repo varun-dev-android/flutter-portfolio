@@ -30,6 +30,9 @@ class AppColors {
   /// Soft apricot used sparingly as a third accent.
   static const Color accentPeach = Color(0xFFFDBA74);
 
+  /// Deep espresso for the occasional dark band and the footer.
+  static const Color espresso = Color(0xFF2A1719);
+
   // ---------------------------------------------------------------------
   // Light theme neutrals (soft cream)
   // ---------------------------------------------------------------------

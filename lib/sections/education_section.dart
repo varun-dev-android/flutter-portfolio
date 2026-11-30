@@ -27,6 +27,7 @@ class EducationSection extends StatelessWidget {
           const SectionHeader(
             eyebrow: 'Education',
             title: 'Academic background',
+            accent: 'background',
           ),
           const SizedBox(height: 40),
           for (final EducationItem item in PortfolioData.education)

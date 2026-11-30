@@ -24,6 +24,7 @@ class AboutSection extends StatelessWidget {
           const SectionHeader(
             eyebrow: 'About me',
             title: 'Flutter developer who ships to production',
+            accent: 'ships to production',
             subtitle:
                 'Not tutorials and side projects — apps with real users, real '
                 'payments and real release cycles behind them.',

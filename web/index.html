@@ -89,22 +89,97 @@
     }
 
     /* Splash shown while the Flutter engine boots. It is removed by
-       flutter-first-frame so the handoff to the app is seamless. */
+       flutter-first-frame so the handoff to the app is seamless.
+       Behind the name card, columns of phones running the real apps drift
+       in opposite directions on a coral background. */
     #boot-splash {
       position: fixed;
       inset: 0;
+      overflow: hidden;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 22px;
-      background: radial-gradient(circle at 30% 20%, #FFE4E6 0%, #FFF9F7 62%);
+      background: linear-gradient(135deg, #E11D48 0%, #F4573D 48%, #FB923C 100%);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       transition: opacity 0.45s ease;
       z-index: 9999;
     }
 
     #boot-splash.hidden { opacity: 0; pointer-events: none; }
+
+    .boot-collage {
+      position: absolute;
+      top: -30%;
+      left: -20%;
+      width: 140%;
+      height: 160%;
+      display: flex;
+      justify-content: center;
+      gap: clamp(12px, 2vw, 26px);
+      transform: rotate(-9deg);
+    }
+
+    .boot-col {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(12px, 2vw, 26px);
+      animation: boot-up 46s linear infinite;
+    }
+
+    .boot-col:nth-child(even) { animation-name: boot-down; margin-top: -12%; }
+    .boot-col:nth-child(3n) { animation-duration: 58s; }
+
+    .boot-phone {
+      width: clamp(118px, 15vw, 210px);
+      aspect-ratio: 9 / 18.5;
+      padding: 6px;
+      border-radius: 30px;
+      background: #1F1416;
+      box-shadow: 0 24px 50px rgba(36, 22, 26, 0.35),
+                  inset 0 0 0 1.5px rgba(255, 255, 255, 0.12);
+      flex: none;
+    }
+
+    .boot-phone img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 24px;
+      /* Warm placeholder until the screenshot arrives. */
+      background: linear-gradient(160deg, #FFE4E6 0%, #FDBA74 100%);
+    }
+
+    @keyframes boot-up   { from { transform: translateY(0); }    to { transform: translateY(-50%); } }
+    @keyframes boot-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+
+    /* Soft vignette so the centre card always reads. */
+    #boot-splash::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(36, 22, 26, 0.28) 0%, rgba(36, 22, 26, 0) 55%);
+      pointer-events: none;
+    }
+
+    .boot-card {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 26px 34px 24px;
+      max-width: calc(100vw - 48px);
+      box-sizing: border-box;
+      text-align: center;
+      border-radius: 26px;
+      background: rgba(255, 249, 247, 0.92);
+      box-shadow: 0 30px 80px rgba(36, 22, 26, 0.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
 
     .boot-mark {
       width: 56px;
@@ -121,14 +196,15 @@
       box-shadow: 0 12px 40px rgba(225, 29, 72, 0.35);
     }
 
-    .boot-name { color: #24161A; font-size: 16px; font-weight: 600; }
-    .boot-role { color: #546881; font-size: 13px; margin-top: -14px; }
+    .boot-name { color: #24161A; font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .boot-role { color: #6B5157; font-size: 13px; margin-top: -6px; }
 
     .boot-bar {
       width: 160px;
       height: 3px;
+      margin-top: 8px;
       border-radius: 999px;
-      background: rgba(11, 27, 43, 0.08);
+      background: rgba(36, 22, 26, 0.10);
       overflow: hidden;
     }
 
@@ -149,15 +225,25 @@
 
     @media (prefers-reduced-motion: reduce) {
       .boot-bar::after { animation: none; width: 100%; }
+      .boot-col { animation: none; }
     }
   </style>
 </head>
 <body>
   <div id="boot-splash">
-    <div class="boot-mark">AS</div>
-    <div class="boot-name">Arun Suman</div>
-    <div class="boot-role">Flutter Developer</div>
-    <div class="boot-bar"></div>
+    <div class="boot-collage" aria-hidden="true">
+      <div class="boot-col"><div class="boot-phone"><img src="splash/disposable-2.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/astroone-5.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/astro-saath-2.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/mobix-2.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/disposable-2.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/astroone-5.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/astro-saath-2.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/mobix-2.jpg" alt="" decoding="async"></div></div>
+      <div class="boot-col"><div class="boot-phone"><img src="splash/astrolove-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/disposable-driver-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/mobix-commerce-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/astro-saath-astrologer-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/astrolove-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/disposable-driver-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/mobix-commerce-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/astro-saath-astrologer-1.jpg" alt="" decoding="async"></div></div>
+      <div class="boot-col"><div class="boot-phone"><img src="splash/disposable-driver-3.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/astroone-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/disposable-2.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/astroone-5.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/disposable-driver-3.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/astroone-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/disposable-2.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/astroone-5.jpg" alt="" decoding="async"></div></div>
+      <div class="boot-col"><div class="boot-phone"><img src="splash/mobix-2.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/chokidaar-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/astrolove-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/disposable-driver-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/mobix-2.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/chokidaar-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/astrolove-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/disposable-driver-1.jpg" alt="" decoding="async"></div></div>
+      <div class="boot-col"><div class="boot-phone"><img src="splash/astro-saath-astrologer-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/mobix-wp-2.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/disposable-driver-3.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/astroone-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/astro-saath-astrologer-1.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/mobix-wp-2.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/disposable-driver-3.jpg" alt="" decoding="async"></div><div class="boot-phone"><img src="splash/astroone-1.jpg" alt="" decoding="async"></div></div>
+    </div>
+    <div class="boot-card">
+      <div class="boot-mark">AS</div>
+      <div class="boot-name">Arun Suman</div>
+      <div class="boot-role">Flutter Developer · 10 apps on Google Play</div>
+      <div class="boot-bar"></div>
+    </div>
   </div>
 
   <!-- Fallback content for crawlers and no-JS visitors. Hidden from sighted

@@ -197,6 +197,7 @@ class PortfolioData {
       skills: <Skill>[
         Skill(
           name: 'Flutter',
+          logo: 'assets/logos/flutter.svg',
           icon: Icons.flutter_dash,
           color: AppColors.brand,
           note: 'Cross-platform iOS & Android from one codebase',
@@ -204,6 +205,7 @@ class PortfolioData {
         ),
         Skill(
           name: 'Dart',
+          logo: 'assets/logos/dart.svg',
           icon: Icons.code_rounded,
           color: AppColors.brandAccent,
           note: 'Production experience across every shipped app',
@@ -214,7 +216,12 @@ class PortfolioData {
     SkillGroup(
       title: 'State Management',
       skills: <Skill>[
-        Skill(name: 'GetX', icon: Icons.bolt_rounded, color: Color(0xFF8B5CF6)),
+        Skill(
+          name: 'GetX',
+          logo: 'assets/logos/getx.svg',
+          icon: Icons.bolt_rounded,
+          color: Color(0xFF8B5CF6),
+        ),
         Skill(
           name: 'Provider',
           icon: Icons.account_tree_outlined,
@@ -232,11 +239,13 @@ class PortfolioData {
       skills: <Skill>[
         Skill(
           name: 'Firebase Auth',
+          logo: 'assets/logos/firebase.svg',
           icon: Icons.lock_outline_rounded,
           color: Color(0xFFFFA000),
         ),
         Skill(
           name: 'Firestore',
+          logo: 'assets/logos/firebase.svg',
           icon: Icons.storage_rounded,
           color: Color(0xFFF57C00),
         ),
@@ -247,6 +256,7 @@ class PortfolioData {
         ),
         Skill(
           name: 'GraphQL',
+          logo: 'assets/logos/graphql.svg',
           icon: Icons.share_outlined,
           color: Color(0xFFE535AB),
         ),
@@ -257,6 +267,7 @@ class PortfolioData {
         ),
         Skill(
           name: 'Node.js',
+          logo: 'assets/logos/nodedotjs.svg',
           icon: Icons.dns_outlined,
           color: Color(0xFF5FA04E),
           note: 'REST APIs and backend services',
@@ -268,6 +279,7 @@ class PortfolioData {
       skills: <Skill>[
         Skill(
           name: 'Claude AI',
+          logo: 'assets/logos/claude.svg',
           icon: Icons.auto_awesome_outlined,
           color: Color(0xFFD97757),
           note: 'Daily pair-programmer for building, debugging & review',
@@ -279,11 +291,13 @@ class PortfolioData {
         ),
         Skill(
           name: 'GitHub Copilot',
+          logo: 'assets/logos/githubcopilot.svg',
           icon: Icons.smart_toy_outlined,
           color: Color(0xFF8957E5),
         ),
         Skill(
           name: 'Cursor',
+          logo: 'assets/logos/cursor.svg',
           icon: Icons.edit_note_rounded,
           color: Color(0xFF64748B),
         ),
@@ -326,21 +340,25 @@ class PortfolioData {
       skills: <Skill>[
         Skill(
           name: 'Google Maps API',
+          logo: 'assets/logos/googlemaps.svg',
           icon: Icons.map_outlined,
           color: Color(0xFF34A853),
         ),
         Skill(
           name: 'Shopify',
+          logo: 'assets/logos/shopify.svg',
           icon: Icons.shopping_bag_outlined,
           color: Color(0xFF7AB55C),
         ),
         Skill(
           name: 'BigCommerce',
+          logo: 'assets/logos/bigcommerce.svg',
           icon: Icons.store_mall_directory_outlined,
           color: Color(0xFF34313F),
         ),
         Skill(
           name: 'WooCommerce',
+          logo: 'assets/logos/woocommerce.svg',
           icon: Icons.shopping_cart_outlined,
           color: Color(0xFF96588A),
         ),
@@ -351,21 +369,25 @@ class PortfolioData {
       skills: <Skill>[
         Skill(
           name: 'Git',
+          logo: 'assets/logos/git.svg',
           icon: Icons.commit_rounded,
           color: Color(0xFFF05032),
         ),
         Skill(
           name: 'GitHub',
+          logo: 'assets/logos/github.svg',
           icon: Icons.merge_type_rounded,
           color: Color(0xFF6E7681),
         ),
         Skill(
           name: 'Postman',
+          logo: 'assets/logos/postman.svg',
           icon: Icons.send_outlined,
           color: Color(0xFFFF6C37),
         ),
         Skill(
           name: 'Figma',
+          logo: 'assets/logos/figma.svg',
           icon: Icons.design_services_outlined,
           color: Color(0xFFA259FF),
         ),
@@ -836,6 +858,7 @@ class PortfolioData {
   static const List<ServiceItem> services = <ServiceItem>[
     ServiceItem(
       title: 'Cross-Platform App Development',
+      illustration: 'assets/illustrations/svc-cross-platform.svg',
       icon: Icons.phone_iphone_rounded,
       description:
           'End-to-end Flutter apps that ship to both Android and iOS from a '
@@ -848,6 +871,7 @@ class PortfolioData {
     ),
     ServiceItem(
       title: 'Firebase Backend Integration',
+      illustration: 'assets/illustrations/svc-firebase.svg',
       icon: Icons.cloud_outlined,
       description:
           'Authentication, real-time data and messaging wired into your app '
@@ -860,6 +884,7 @@ class PortfolioData {
     ),
     ServiceItem(
       title: 'Payment Gateway Integration',
+      illustration: 'assets/illustrations/svc-payments.svg',
       icon: Icons.credit_card_rounded,
       description:
           'Complete payment flows — not just a checkout screen — including the '
@@ -872,6 +897,7 @@ class PortfolioData {
     ),
     ServiceItem(
       title: 'E-Commerce App Development',
+      illustration: 'assets/illustrations/svc-ecommerce.svg',
       icon: Icons.storefront_outlined,
       description:
           'Storefront apps on top of the platform you already sell on, with '
@@ -884,6 +910,7 @@ class PortfolioData {
     ),
     ServiceItem(
       title: 'API Design & Integration',
+      illustration: 'assets/illustrations/svc-api.svg',
       icon: Icons.api_rounded,
       description:
           'REST and GraphQL integration done properly — with caching, retries '
@@ -896,6 +923,7 @@ class PortfolioData {
     ),
     ServiceItem(
       title: 'Play Store Release & ASO',
+      illustration: 'assets/illustrations/svc-playstore.svg',
       icon: Icons.rocket_launch_outlined,
       description:
           'Getting the app out the door and keeping it there — releases, '

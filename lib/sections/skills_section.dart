@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../core/utils/responsive.dart';
 import '../data/models.dart';
 import '../data/portfolio_data.dart';
 import '../widgets/animated/hover_builder.dart';
 import '../widgets/animated/reveal_on_scroll.dart';
+import '../widgets/animated/skill_marquee.dart';
 import '../widgets/bento_grid.dart';
 import '../widgets/glass_card.dart';
 import '../widgets/section_shell.dart';
@@ -51,16 +53,24 @@ class SkillsSection extends StatelessWidget {
       background: theme.colorScheme.surfaceContainerHighest
           .withValues(alpha: theme.brightness == Brightness.dark ? 0.35 : 0.5),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           const SectionHeader(
             eyebrow: 'Skills & technologies',
-            title: 'The stack I build with',
+            title: 'My tech arsenal',
+            accent: 'arsenal',
+            alignment: CrossAxisAlignment.center,
             subtitle:
-                'Tools I have used on shipped, production applications — '
-                'grouped by the job they do.',
+                'Flutter is home turf: architecture, state management and '
+                'performance, backed by Firebase, Node.js and AI tools. '
+                'Always the right tool for the job.',
           ),
-          const SizedBox(height: 40),
+          const SizedBox(height: 30),
+          // Two ribbons drifting against each other, like a tool rack.
+          const SkillMarquee(speed: 34),
+          const SizedBox(height: 8),
+          const SkillMarquee(speed: 28, reverse: true, offset: 11),
+          const SizedBox(height: 36),
           // On phones thirty tiles in two columns run to several screens, so
           // the same skills collapse into one compact card per category.
           if (Responsive.isMobile(context))
@@ -423,7 +433,15 @@ class _IconChip extends StatelessWidget {
           color: skill.color.withValues(alpha: hovered ? 0.55 : 0.28),
         ),
       ),
-      child: Icon(skill.icon, size: size * 0.5, color: skill.color),
+      child: skill.logo == null
+          ? Icon(skill.icon, size: size * 0.5, color: skill.color)
+          : Padding(
+              padding: EdgeInsets.all(size * 0.24),
+              child: SvgPicture.asset(
+                skill.logo!,
+                colorFilter: ColorFilter.mode(skill.color, BlendMode.srcIn),
+              ),
+            ),
     );
   }
 }
@@ -496,6 +514,7 @@ class _CompactSkills extends StatelessWidget {
                           TagChip(
                             label: skill.name,
                             icon: skill.icon,
+                            logo: skill.logo,
                             color: skill.color,
                             filled: true,
                           ),
